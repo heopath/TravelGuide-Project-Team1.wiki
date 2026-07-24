@@ -25,9 +25,7 @@
 | Google Maps Browser Key | ✅ 발급 완료 | `all-my-trips-maps-browser-dev-ywhong` | 별도 기록 | ✅ 완료 | ✅ 성공 |
 | Google Maps Server Key | ✅ 발급 완료 | `all-my-trips-maps-server-dev-ywhong` | 별도 기록 | ✅ 완료 | ✅ 성공 |
 | TourAPI | ⬜ 미발급 | - | - | ⬜ 미완료 | ⬜ 미완료 |
-| PortOne Store ID | ⬜ 미발급 | - | - | 해당 없음 | ⬜ 미완료 |
-| PortOne Channel Key | ⬜ 미발급 | - | - | 해당 없음 | ⬜ 미완료 |
-| PortOne V2 API Secret | ⬜ 미발급 | - | - | ⬜ 서버 전용 설정 필요 | ⬜ 미완료 |
+| Toss Payments API 개별 연동 키 연동 | ✅ 발급 완료(클라이언트 키)
 
 > API Key의 마지막 4자리는 필요한 경우에만 별도의 보안 관리 문서에 기록합니다.  
 > 전체 API Key와 Secret 값은 공유 문서에 작성하지 않습니다.
@@ -622,3 +620,151 @@ JSON 응답 수신: 성공
 비용 및 할당량 확인: 완료
 Google Maps Platform 최종 검수: 완료
 ```
+
+---
+
+# 💳 Toss Payments 결제 API 연동
+
+## 개요
+
+All My Trips 프로젝트는 Toss Payments API를 이용하여 테스트 결제 기능을 구현하였다.
+
+사용자는 결제 버튼을 클릭하면 Toss Payments 결제창이 실행되며,
+테스트 카드로 결제를 진행할 수 있다.
+
+---
+
+## 1. 기본 정보
+
+| 항목 | 내용 |
+|------|------|
+| Framework | Spring Boot 4 |
+| Java | Java 21 |
+| Template Engine | Thymeleaf |
+| Frontend | HTML / JavaScript |
+| Payment API | Toss Payments |
+| API 방식 | API 개별 연동 |
+| 테스트 키 | test_ck / test_sk |
+
+---
+
+# 2. 구현 구조
+
+```
+사용자
+
+↓
+
+결제 페이지
+
+↓
+
+결제 버튼 클릭
+
+↓
+
+Toss Payments 결제창
+
+↓
+
+결제 완료
+
+↓
+
+Success URL
+
+↓
+
+Spring Boot 서버
+
+↓
+
+결제 승인 API
+
+↓
+
+DB 저장(예정)
+```
+
+---
+
+# 3. 결제 요청
+
+JavaScript에서 Toss Payments API 개별 연동 키 (클라이언트키)를 이용하여 결제창을 호출한다.
+
+```javascript
+const payment = tossPayments.payment({
+    customerKey: TossPayments.ANONYMOUS
+});
+
+await payment.requestPayment({
+    method: "CARD",
+    amount: {
+        currency: "KRW",
+        value: 30000
+    },
+    orderId: "ORDER_" + Date.now(),
+    orderName: "부산 여행 패키지",
+    successUrl: ".../payment/success",
+    failUrl: ".../payment/fail"
+});
+```
+
+---
+
+# 4. 결제 성공
+
+결제가 완료되면 Success URL로 이동하며
+다음 정보가 전달된다.
+
+| 파라미터 | 설명 |
+|-----------|----------------|
+| paymentKey | 결제 고유번호 |
+| orderId | 주문번호 |
+| amount | 결제금액 |
+
+예시
+
+```
+/payment/success
+?paymentKey=...
+&orderId=...
+&amount=30000
+```
+
+---
+
+# 5. 결제 실패
+
+결제가 실패하면 Fail URL로 이동한다.
+
+예시
+
+```
+/payment/fail
+```
+
+---
+
+# 6. 테스트 카드
+
+토스페이먼츠에서 제공하는 테스트 카드번호를 이용하여
+실제 결제 없이 테스트를 수행하였다.
+
+---
+
+# 7.구현 결과
+
+✅ Toss Payments API 개별 연동 키 연동
+
+✅ 결제창 호출 성공
+
+✅ 테스트 결제 성공
+
+✅ Success / Fail 페이지 이동 성공
+
+⬜ 서버 승인 API   <- 여기서부터는 보류
+
+⬜ 결제 내역 DB 저장
+
+⬜ 결제 취소 API
