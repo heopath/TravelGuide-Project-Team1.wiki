@@ -757,7 +757,7 @@ _type=json
 ## 5. 인증키 URL 인코딩
 Java에서는 URLEncoder를 사용하여 일반 인증키를 URL Encoding할 수 있습니다.
 
-String myKey = System.getenv("TOUR_API_SERVICE_KEY");
+String myKey = System.getenv("TOUR_API_SERVICE_KEY");    
 String serviceKey = URLEncoder.encode(myKey, StandardCharsets.UTF_8);
 
 ## 6. 수집 우선순위
