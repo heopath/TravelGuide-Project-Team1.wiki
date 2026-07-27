@@ -66,8 +66,10 @@ PORTONE_API_SECRET=
 
 # 🤖 Google Gemini API 및 Spring AI 연동 테스트 보고서
 
+---
+
 <details>
-<summary><b>1. 기본 정보</b><summary>
+<summary><b>📋 1. 기본 정보</b></summary>
 
 | 항목 | 내용 |   
 |---|---|   
@@ -79,11 +81,14 @@ PORTONE_API_SECRET=
 | 테스트 방식 | Spring Boot 서버 실행 후 REST API 호출 |   
 | 서버 주소 | `http://localhost:8080` |   
 | 최종 결과 | 주요 AI 기능 테스트 완료 |
+
 </details>
 
+---
 
 <details>
-<summary><b>2. 작업 목적</b><summary>
+<summary><b>🎯 2. 작업 목적</b></summary>
+
 All My Trips 프로젝트에 Google Gemini API와 Spring AI를 연동하고, 다음 기능이 정상적으로 동작하는지 확인했습니다.
 
 - 텍스트 질문에 대한 AI 응답
@@ -94,9 +99,11 @@ All My Trips 프로젝트에 Google Gemini API와 Spring AI를 연동하고, 다
 - Google AI Studio 사용량 화면 확인
 </details>
 
+---
 
 <details>
-<summary><b>3. 사용 기술 및 모델</b><summary>
+<summary><b>🛠️ 3. 사용 기술 및 모델</b></summary>
+
 | 항목 | 내용 |
 |---|---|
 | AI 플랫폼 | Google Gemini API |
@@ -114,7 +121,8 @@ GEMINI_API_KEY=실제 API 키
 ---
 
 <details>
-<summary><b>4. 테스트 결과</b><summary>
+<summary><b>🧪 4. 테스트 결과</b></summary>
+
 테스트 항목 | 결과
 -- | --
 텍스트 질문 응답 | ✅ 성공
@@ -130,18 +138,23 @@ API 키 제한 설정 | ✅ 완료
 ---
 
 <details>
-<summary><b>5. 테스트 API</b><summary>
+<summary><b>🔌 5. 테스트 API</b></summary>
 
 GET  /api/ai-test/text
 GET  /api/ai-test/korean
 POST /api/ai-test/image
 GET  /api/ai-test/embedding
+
 </details>
 
-5. 최종 결과
-Google Gemini API와 Spring AI 2.0.0을 Spring Boot 프로젝트에 연동했습니다.
+---
+
+<details>
+<summary><b>✅ 6. 최종 결과</b></summary>  
+Google Gemini API와 Spring AI 2.0.0을 Spring Boot 프로젝트에 연동했습니다.   
 텍스트 응답, 한국어 응답, 이미지 분석, Embedding 벡터 생성 테스트를 모두 완료했으며, API 키 제한과 보안 설정도 적용했습니다.
 
+---
 
 # 🗺️ Google Maps Platform API 발급 및 연동 테스트 보고서
 
@@ -704,22 +717,28 @@ Google Maps Platform 최종 검수: 완료
 
 # 🗺️ 한국관광공사 TourAPI 발급 및 연동 테스트 보고서
 
-## 1. 기본 정보
+---
 
-| 항목 | 내용 |
-|---|---|
-| 프로젝트명 | All My Trips |
-| 담당 업무 | TourAPI 인증키 연동, 원본·정규화 데이터 분리 및 테스트 |
-| 담당자 | 한성주 |
-| 작업일 | 2026-07-27 |
-| 개발 환경 | Java 21, Spring Boot 4.0.7, Gradle 9.5.1, IntelliJ IDEA |
-| 테스트 방식 | PowerShell Gradle 테스트 실행 |
-| 환경 변수 | `TOUR_API_SERVICE_KEY` |
+<details>
+<summary><b>📋 1. 기본 정보</b></summary>  
+
+| 항목 | 내용 |   
+|---|---|   
+| 프로젝트명 | All My Trips |   
+| 담당 업무 | TourAPI 인증키 연동, 원본·정규화 데이터 분리 및 테스트 |   
+| 담당자 | 한성주 |  
+| 작업일 | 2026-07-27 |   
+| 개발 환경 | Java 21, Spring Boot 4.0.7, Gradle 9.5.1, IntelliJ IDEA |   
+| 테스트 방식 | PowerShell Gradle 테스트 실행 |   
+| 환경 변수 | `TOUR_API_SERVICE_KEY` |   
 | 최종 결과 | TourAPI 연결 및 데이터 검증 테스트 성공 |
+
+</details>
 
 ---
 
-## 2. 작업 목적
+<details>
+<summary><b>🎯 2. 작업 목적</b></summary>  
 
 한국관광공사 TourAPI를 프로젝트에 활용하기 위해 다음 항목을 확인했습니다.
 
@@ -732,24 +751,32 @@ Google Maps Platform 최종 검수: 완료
 - API 응답 JSON 구조 검증
 - Gradle 테스트 자동화
 
+</details>
+
 ---
 
-## 3. TourAPI 국문관광정보서비스
+<details>
+<summary><b>🌐 3. TourAPI 관광목적 서비스</b></summary>  
 
-### 3.1 서비스 정보
+<details>
+<summary><b>1️⃣ 3-1. 서비스 정보</b></summary>  
 
-| 항목 | 내용 |
-|---|---|
-| 서비스명 | 한국관광공사 국문관광정보서비스 |
-| 서비스 유형 | REST API |
-| 데이터 형식 | JSON, XML |
+| 항목 | 내용 |   
+|---|---|   
+| 서비스명 | 한국관광공사 국문관광정보서비스 |   
+| 서비스 유형 | REST API |   
+| 데이터 형식 | JSON, XML |   
 | End Point | `https://apis.data.go.kr/B551011/KorService2` |
 
 TourAPI는 공공데이터포털에서 활용신청 후 발급받은 일반 인증키를 사용합니다.
 
+</details>
+</details>
+
 ---
 
-## 4. 인증키 관리
+<details>
+<summary><b>⚙️ 4. 인증키 관리</b></summary>
 
 실제 인증키는 다음 환경 변수로 관리합니다.
 
@@ -763,13 +790,25 @@ _type=json
 
 인증키는 소스 코드와 GitHub에 직접 저장하지 않음
 
-## 5. 인증키 URL 인코딩
+</details>
+
+---
+
+<details>
+<summary><b>💻 5. 인증키 URL 인코딩</b></summary>
+
 Java에서는 URLEncoder를 사용하여 일반 인증키를 URL Encoding할 수 있습니다.
 
 String myKey = System.getenv("TOUR_API_SERVICE_KEY");    
 String serviceKey = URLEncoder.encode(myKey, StandardCharsets.UTF_8);
 
-## 6. 수집 우선순위
+</details>
+
+---
+
+<details>
+<summary><b>📊 6. 수집 우선순위</b></summary>
+
 TourAPI 데이터는 다음 순서로 수집하도록 기준을 정의했습니다.
 
 순서 | 수집 데이터
@@ -781,7 +820,10 @@ TourAPI 데이터는 다음 순서로 수집하도록 기준을 정의했습니�
 
 지역 코드와 지역별 관광지 목록을 먼저 확보한 후 상세 정보와 부가 정보를 확장하는 방식입니다.
 
-## 7. 구현 API
+---
+
+<details>
+<summary><b>🔌 7. 구현 API</b></summary>
 
 기능 | Endpoint
 -- | --
@@ -792,7 +834,12 @@ TourAPI 데이터는 다음 순서로 수집하도록 기준을 정의했습니�
 축제 조회 | GET /api/tour/festivals
 숙박 조회 | GET /api/tour/stays
 
-## 8. 테스트 결과
+</details>
+
+---
+
+<details>
+<summary><b>🧪 8. 테스트 결과</b></summary>
 
 테스트 항목 | 결과
 -- | --
@@ -804,14 +851,24 @@ JSON 응답 확인 | ✅ 성공
 정규화 데이터 변환 | ✅ 완료
 Gradle 테스트 실행 | ✅ 성공
 
-## 9. 데이터 저장 위치
+</details>
+
+---
+
+<details>
+<summary><b>🗄️ 9. 데이터 저장 위치</b></summary>
 
 docs/dummy-data/tour-api/       
 docs/dummy-data/normalized/
 
 원본 데이터와 정규화 데이터를 분리하여 저장했으며, API 응답 구조와 변환 결과를 확인했습니다.
 
-## 10. 최종 상태
+</details>
+
+---
+
+<details>
+<summary><b>🗄️ 10. 최종 상태</b></summary>
 
 TourAPI 서비스 정보 확인: 완료   
 TourAPI 일반 인증키 발급: 완료   
@@ -828,6 +885,8 @@ API 키 보안 관리: 완료
 Gradle 테스트 실행: 성공
 
 TourAPI 연동 및 데이터 검증 테스트: 완료
+
+</details>
 
 ---
 
