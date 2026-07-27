@@ -153,6 +153,7 @@ GET  /api/ai-test/embedding
 <summary><b>✅ 6. 최종 결과</b></summary>  
 Google Gemini API와 Spring AI 2.0.0을 Spring Boot 프로젝트에 연동했습니다.   
 텍스트 응답, 한국어 응답, 이미지 분석, Embedding 벡터 생성 테스트를 모두 완료했으며, API 키 제한과 보안 설정도 적용했습니다.
+</details>
 
 ---
 
