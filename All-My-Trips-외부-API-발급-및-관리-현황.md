@@ -797,7 +797,7 @@ Gradle 테스트 실행 | ✅ 성공
 
 ## 9. 데이터 저장 위치
 
-docs/dummy-data/tour-api/
+docs/dummy-data/tour-api/       
 docs/dummy-data/normalized/
 
 원본 데이터와 정규화 데이터를 분리하여 저장했으며, API 응답 구조와 변환 결과를 확인했습니다.
