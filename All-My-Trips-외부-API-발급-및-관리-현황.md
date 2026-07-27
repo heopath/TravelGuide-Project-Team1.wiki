@@ -24,7 +24,7 @@
 | Gemini API | ✅ 발급 완료 | `all-my-trips-gemini-dev-hans` | 별도기록 | ✅ 완료 | ✅ 성공  |
 | Google Maps Browser Key | ✅ 발급 완료 | `all-my-trips-maps-browser-dev-ywhong` | 별도 기록 | ✅ 완료 | ✅ 성공 |
 | Google Maps Server Key | ✅ 발급 완료 | `all-my-trips-maps-server-dev-ywhong` | 별도 기록 | ✅ 완료 | ✅ 성공 |
-| TourAPI | ⬜ 미발급 | - | - | ⬜ 미완료 | ⬜ 미완료 |
+| TourAPI | ✅ 발급 완료 | `TOUR_API_SERVICE_KEY` | 별도 기록 | ✅ 완료 | ✅ 성공 |
 | Toss Payments API 개별 연동 키 연동 | ✅ 발급 완료(클라이언트 키)
 
 > API Key의 마지막 4자리는 필요한 경우에만 별도의 보안 관리 문서에 기록합니다.  
@@ -851,6 +851,324 @@ JSON 응답 수신: 성공
 비용 및 할당량 확인: 완료
 Google Maps Platform 최종 검수: 완료
 ```
+
+---
+
+# 🗺️ 한국관광공사 TourAPI 발급 및 연동 테스트 보고서
+
+## 1. 기본 정보
+
+| 항목 | 내용 |
+|---|---|
+| 프로젝트명 | All My Trips |
+| 담당 업무 | TourAPI 인증키 연동, 원본·정규화 데이터 분리 및 테스트 |
+| 담당자 | 한성주 |
+| 작업일 | 2026-07-27 |
+| 개발 환경 | Java 21, Spring Boot 4.0.7, Gradle 9.5.1, IntelliJ IDEA |
+| 테스트 방식 | PowerShell Gradle 테스트 실행 |
+| 환경 변수 | `TOUR_API_SERVICE_KEY` |
+| 최종 결과 | TourAPI 연결 및 데이터 검증 테스트 성공 |
+
+---
+
+## 2. 작업 목적
+
+한국관광공사 TourAPI를 프로젝트에 활용하기 위해 다음 항목을 확인했습니다.
+
+- TourAPI 일반 인증키를 환경 변수로 주입
+- TourAPI API 요청 가능 여부 확인
+- 지역 코드 및 관광지 데이터 구조 확인
+- 수집 데이터 우선순위 정의
+- 원본 데이터와 정규화 데이터 분리
+- 정규화 데이터의 필수 필드 검증
+- API 응답 JSON 구조 검증
+- Gradle 테스트 자동화
+
+---
+
+## 3. TourAPI 국문관광정보서비스
+
+### 3.1 서비스 정보
+
+| 항목 | 내용 |
+|---|---|
+| 서비스명 | 한국관광공사 국문관광정보서비스 |
+| 서비스 유형 | REST API |
+| 데이터 형식 | JSON, XML |
+| End Point | `https://apis.data.go.kr/B551011/KorService2` |
+
+TourAPI는 공공데이터포털에서 활용신청 후 발급받은 일반 인증키를 사용합니다.
+
+---
+
+## 4. 인증키 관리
+
+실제 인증키는 다음 환경 변수로 관리합니다.
+
+```text
+TOUR_API_SERVICE_KEY=발급받은_일반_인증키
+
+인증키는 다음 위치에 저장하지 않습니다.
+
+GitHub
+Java 소스 코드
+application.properties
+Markdown 문서
+JSON 더미 데이터
+화면 캡처
+API 키가 노출된 경우에는 해당 키를 폐기하고 새 키를 발급받아야 합니다
+
+## 5. 인증키 URL 인코딩
+Java에서는 URLEncoder를 사용하여 일반 인증키를 URL Encoding할 수 있습니다.
+
+String myKey = System.getenv("TOUR_API_SERVICE_KEY");
+String serviceKey = URLEncoder.encode(myKey, StandardCharsets.UTF_8);
+
+단, 공공데이터포털에서 이미 URL Encoding된 인증키를 사용하는 경우에는 다시 인코딩하지 않아야 합니다.
+이미 인코딩된 키를 다시 인코딩하면 이중 인코딩 문제가 발생할 수 있습니다.
+SERVICE_KEY_IS_NOT_REGISTERED_ERROR
+
+## 6. 수집 우선순위
+TourAPI 데이터는 다음 순서로 수집하도록 기준을 정의했습니다.
+
+순서 | 수집 데이터
+-- | --
+1 | 지역 코드
+2 | 서울·부산·제주 관광지 목록
+3 | 관광지 상세 설명, 주소, 좌표, 이미지 URL
+4 | 축제 및 숙박 정보
+
+지역 코드와 지역별 관광지 목록을 먼저 확보한 후 상세 정보와 부가 정보를 확장하는 방식입니다.
+
+## 7. 파일 분리 규칙
+원본 응답과 정규화 데이터는 서로 다른 폴더에 분리했습니다.
+
+docs/dummy-data/
+├─ tour-api/
+│  ├─ area-codes_places-seoul_places-busan_places-jeju.json
+│  └─ festivals_images.json
+├─ normalized/
+│  └─ places_categories_regions.json
+└─ README.md
+
+원본 데이터
+docs/dummy-data/tour-api/
+
+TourAPI의 원본 응답 구조와 필드를 유지하는 용도로 사용합니다.
+
+정규화 데이터
+docs/dummy-data/normalized/
+
+애플리케이션에서 사용하기 쉽도록 공통 필드명과 구조로 변환한 데이터를 저장합니다.
+정규화 이후에도 원본 식별자인 contentId를 유지합니다.
+
+## 8. 테스트 파일
+다음 테스트 파일을 작성했습니다.
+
+All_My_Trip_Project/src/test/java/
+└─ org/example/all_my_trip_project/tourapi/
+   ├─ TourApiDataQualityTest.java
+   └─ TourApiLiveSmokeTest.java
+
+TourApiDataQualityTest
+다음 항목을 검증합니다.
+- 원본 데이터 폴더 존재 여부
+- 정규화 데이터 폴더 존재 여부
+- 원본·정규화 데이터 분리 여부
+- 수집 우선순위 기록 여부
+- 지역 코드 데이터 존재 여부
+- 정규화 데이터 필수 필드 존재 여부
+- contentId 유지 여부
+- 이미지 URL 저장 여부
+- TourApiLiveSmokeTest
+실제 인증키가 환경 변수에 등록된 경우에만 실행됩니다.
+
+@EnabledIfEnvironmentVariable(
+    named = "TOUR_API_SERVICE_KEY",
+    matches = ".+"
+)
+
+인증키가 없는 환경에서는 테스트를 자동으로 건너뛰도록 구성했습니다.
+
+## 9. 지역 코드 조회 API
+지역 코드 조회에는 areaCode2 API를 사용합니다.
+https://apis.data.go.kr/B551011/KorService2/areaCode2
+
+JSON 요청 예시는 다음과 같습니다.
+
+https://apis.data.go.kr/B551011/KorService2/areaCode2
+?serviceKey={인증키}
+&numOfRows=10
+&pageNo=1
+&MobileOS=ETC
+&MobileApp=AllMyTrip
+&_type=json
+
+실제 요청에서는 API 키를 URL에 직접 작성하지 않고 환경 변수에서 주입합니다.
+
+## 10. 주요 요청 파라미터
+
+파라미터 | 설명 | 프로젝트 설정
+-- | -- | --
+serviceKey | 공공데이터포털에서 발급받은 인증키 | 환경 변수 주입
+numOfRows | 한 번에 조회할 데이터 수 | API 목적에 따라 설정
+pageNo | 조회 페이지 번호 | 1부터 시작
+MobileOS | 사용하는 OS 정보 | ETC
+MobileApp | API 사용 서비스명 | AllMyTrip
+_type | 응답 데이터 형식 | json
+
+## 11. All My Trip 프로젝트 설정
+TourAPI 요청 시 다음 파라미터를 사용합니다.
+
+MobileOS=ETC
+MobileApp=AllMyTrip
+_type=json
+
+JSON 응답을 받기 위해 _type=json을 설정했습니다.
+
+## 12. 실제 TourAPI 연결 테스트
+PowerShell에서 다음 명령으로 테스트를 실행했습니다.
+
+$env:TOUR_API_SERVICE_KEY="발급받은_일반_인증키"
+.\gradlew.bat test --tests "*TourApiLiveSmokeTest"
+
+실행 결과:
+BUILD SUCCESSFUL
+
+확인 항목
+- 환경 변수 인증키 인식
+- TourAPI 지역 코드 API 요청
+- HTTP 상태 코드 200
+- JSON 응답 반환
+- response 응답 구조 확인
+- TourAPI 정상 응답 코드 확인
+- 지역 코드 배열 반환 여부 확인
+
+## 13. 원본 데이터 검증 결과
+원본 데이터 파일을 UTF-8 JSON으로 파싱하여 확인했습니다.
+
+검증 항목 | 결과
+-- | --
+원본 데이터 파일 수 | 2개
+지역 코드 데이터 | 성공
+서울 지역 데이터 구조 | 성공
+부산 지역 데이터 구조 | 성공
+제주 지역 데이터 구조 | 성공
+축제 상세 데이터 | 성공
+이미지 데이터 | 성공
+수집 우선순위 기록 | 성공
+
+지역 코드 데이터에서는 다음 3개 지역을 확인했습니다.
+- 서울
+- 부산
+- 제주
+
+## 14. 정규화 데이터 검증 결과
+정규화 데이터에는 총 4개의 장소 데이터가 저장되어 있습니다.
+
+검증 항목 | 결과
+-- | --
+정규화 데이터 파일 | 성공
+장소 데이터 수 | 4개
+contentId 유지 | 성공
+장소명 저장 | 성공
+지역명 저장 | 성공
+카테고리 저장 | 성공
+지역 코드 저장 | 성공
+이미지 URL 저장 | 성공
+
+정규화 데이터의 주요 필드는 다음과 같습니다.
+- contentId
+- name
+- region
+- areaCode
+- sigunguCode
+- category
+- imageUrl
+
+## 15. 보안 관리
+- TourAPI 인증키는 다음 원칙에 따라 관리했습니다.
+- 인증키를 소스 코드에 직접 작성하지 않음
+- 인증키를 JSON 더미 데이터에 저장하지 않음
+- 인증키를 GitHub에 업로드하지 않음
+- IntelliJ 또는 PowerShell 환경 변수로 주입
+- 문서에는 실제 키 대신 환경 변수명만 기록
+- 인증키가 노출된 경우 폐기 후 재발급
+
+## 16. 발생 가능한 오류 및 해결 방법
+
+### 16.1 인증키 미등록 오류
+Could not resolve placeholder 'TOUR_API_SERVICE_KEY'
+
+환경 변수 이름이 정확한지 확인합니다.
+TOUR_API_SERVICE_KEY=발급받은_일반_인증키
+
+### 16.2 인증키 이중 인코딩 오류
+이미 URL Encoding된 인증키를 다시 Encoding하면 인증 오류가 발생할 수 있습니다.
+일반 인증키의 인코딩 상태를 확인한 뒤 한 번만 인코딩해야 합니다.
+
+### 16.3 JSON 응답이 반환되지 않는 경우
+다음 파라미터를 확인합니다.
+
+_type=json
+MobileOS=ETC
+MobileApp=AllMyTrip
+
+### 16.4 API 요청 제한 오류
+- 다음 항목을 확인합니다.
+- 공공데이터포털 활용신청 상태
+- 인증키 승인 상태
+- 요청 URL 오탈자
+- numOfRows와 pageNo 값
+- API 호출 제한 초과 여부
+
+## 17. 완료 기준
+
+완료 기준 | 결과
+-- | --
+TourAPI 일반 인증키 발급 | ✅ 완료
+인증키 환경 변수 등록 | ✅ 완료
+TourAPI API 요청 테스트 | ✅ 성공
+JSON 응답 테스트 | ✅ 성공
+지역 코드 데이터 확인 | ✅ 성공
+서울·부산·제주 데이터 구조 확인 | ✅ 성공
+원본 데이터와 정규화 데이터 분리 | ✅ 완료
+정규화 필수 필드 검증 | ✅ 성공
+contentId 유지 여부 확인 | ✅ 성공
+이미지 URL 저장 구조 확인 | ✅ 성공
+Gradle 테스트 실행 | ✅ 성공
+API 키 보안 관리 | ✅ 완료
+
+## 18. 최종 결과
+TourAPI 일반 인증키를 TOUR_API_SERVICE_KEY 환경 변수로 등록하고 실제 API 연결 테스트를 완료했습니다.
+
+TourAPI 응답의 지역 코드와 관광지 데이터를 원본 데이터와 정규화 데이터로 분리하여 관리하도록 구성했습니다.
+
+서울, 부산, 제주 지역 코드와 관광지 데이터 구조를 확인했으며, 정규화 데이터에는 contentId, 장소명, 지역, 카테고리 등의 필수 필드를 유지했습니다.
+
+축제 상세 정보와 이미지 URL을 포함한 원본 데이터 구조도 별도로 관리하도록 구성했습니다.
+
+실제 인증키는 소스 코드와 GitHub에 노출되지 않도록 환경 변수 방식으로 관리했습니다.
+
+PowerShell에서 TourApiLiveSmokeTest를 실행한 결과 BUILD SUCCESSFUL이 출력되어 TourAPI 연결 테스트를 성공적으로 완료했습니다.
+
+## 19. 최종 상태
+
+TourAPI 서비스 정보 확인: 완료
+TourAPI 일반 인증키 발급: 완료
+인증키 환경 변수 등록: 완료
+TourAPI API 연결 테스트: 성공
+JSON 응답 테스트: 성공
+지역 코드 데이터 확인: 성공
+서울·부산·제주 데이터 구조 확인: 성공
+원본 데이터 폴더 분리: 완료
+정규화 데이터 폴더 분리: 완료
+정규화 필수 필드 검증: 성공
+이미지 URL 저장 구조 확인: 성공
+API 키 보안 관리: 완료
+Gradle 테스트 실행: 성공
+
+TourAPI 연동 및 데이터 검증 테스트: 완료
 
 ---
 
