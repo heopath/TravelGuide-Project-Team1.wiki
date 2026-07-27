@@ -67,7 +67,7 @@ PORTONE_API_SECRET=
 # 🤖 Google Gemini API 및 Spring AI 연동 테스트 보고서
 
 <details>
-<summary><b>1. 기본 정보</b></summary>
+<summary><b>1. 기본 정보</b><summary>
 
 | 항목 | 내용 |   
 |---|---|   
@@ -82,8 +82,8 @@ PORTONE_API_SECRET=
 </details>
 
 
-## 2. 작업 목적
 <details>
+<summary><b>2. 작업 목적</b><summary>
 All My Trips 프로젝트에 Google Gemini API와 Spring AI를 연동하고, 다음 기능이 정상적으로 동작하는지 확인했습니다.
 
 - 텍스트 질문에 대한 AI 응답
@@ -95,8 +95,8 @@ All My Trips 프로젝트에 Google Gemini API와 Spring AI를 연동하고, 다
 </details>
 
 
-## 3. 사용 기술 및 모델
 <details>
+<summary><b>3. 사용 기술 및 모델</b><summary>
 | 항목 | 내용 |
 |---|---|
 | AI 플랫폼 | Google Gemini API |
@@ -113,8 +113,8 @@ GEMINI_API_KEY=실제 API 키
 
 ---
 
-## 4. 테스트 결과
 <details>
+<summary><b>4. 테스트 결과</b><summary>
 테스트 항목 | 결과
 -- | --
 텍스트 질문 응답 | ✅ 성공
@@ -130,7 +130,7 @@ API 키 제한 설정 | ✅ 완료
 ---
 
 <details>
-## 5. 테스트 API
+<summary><b>5. 테스트 API</b><summary>
 
 GET  /api/ai-test/text
 GET  /api/ai-test/korean
