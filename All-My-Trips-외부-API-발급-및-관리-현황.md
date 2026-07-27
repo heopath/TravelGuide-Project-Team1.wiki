@@ -66,19 +66,19 @@ PORTONE_API_SECRET=
 
 # 🤖 Google Gemini API 및 Spring AI 연동 테스트 보고서
 
-## 1. 기본 정보
-<details><summary>
-| 항목 | 내용 |
-|---|---|
-| 프로젝트명 | All My Trips |
-| 담당 업무 | Google Gemini API 및 Spring AI 연동 테스트 |
-| 담당자 | 한성주 |
-| 작업일 | 2026-07-27 |
-| 개발 환경 | Java 21, Spring Boot 4.0.7, Spring AI 2.0.0, IntelliJ IDEA |
-| 테스트 방식 | Spring Boot 서버 실행 후 REST API 호출 |
-| 서버 주소 | `http://localhost:8080` |
+## <details> 1. 기본 정보
+
+| 항목 | 내용 |   
+|---|---|   
+| 프로젝트명 | All My Trips |   
+| 담당 업무 | Google Gemini API 및 Spring AI 연동 테스트 |   
+| 담당자 | 한성주 |   
+| 작업일 | 2026-07-27 |   
+| 개발 환경 | Java 21, Spring Boot 4.0.7, Spring AI 2.0.0, IntelliJ IDEA |   
+| 테스트 방식 | Spring Boot 서버 실행 후 REST API 호출 |   
+| 서버 주소 | `http://localhost:8080` |   
 | 최종 결과 | 주요 AI 기능 테스트 완료 |
-</details></summary>
+</details>
 
 
 ## 2. 작업 목적
