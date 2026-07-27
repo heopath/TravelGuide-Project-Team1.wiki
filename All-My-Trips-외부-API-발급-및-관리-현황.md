@@ -107,192 +107,31 @@ All My Trips 프로젝트에 Google Gemini API와 Spring AI를 연동하고, 다
 
 API 키는 소스 코드나 GitHub에 직접 작성하지 않고 IntelliJ 실행 환경 변수로 관리했습니다.
 
-```text
 GEMINI_API_KEY=실제 API 키
 
-## 4. 구현 파일
-
-AI 테스트를 위해 다음 Controller와 Service를 작성했습니다.
-src/main/java/org/example/all_my_trip_project/presentation/ai/AiTestController.java
-src/main/java/org/example/all_my_trip_project/presentation/ai/AiTestService.java
-
-Spring AI 설정 파일:
-src/main/resources/application-ai.properties
-
-주요 테스트 엔드포인트:
-HTTP Method | URL | 기능
--- | -- | --
-GET | /api/ai-test/text | 텍스트 응답 테스트
-GET | /api/ai-test/korean | 한국어 응답 테스트
-POST | /api/ai-test/image | 이미지 분석 테스트
-GET | /api/ai-test/embedding | Embedding 벡터 생성 테스트
-
-## 5. Spring AI 설정
-
-application-ai.properties:
-
-spring.ai.model.chat=google-genai
-spring.ai.model.embedding.text=google-genai
-
-spring.ai.google.genai.embedding.api-key=${GEMINI_API_KEY}
-spring.ai.google.genai.chat.model=gemini-3.1-flash-lite
-spring.ai.google.genai.embedding.text.model=gemini-embedding-2
-
-Spring AI 2.0.0 의존성도 정상적으로 적용했습니다.
-springAiVersion = "2.0.0"
-
-## 6. 기능 테스트 결과
-
-6.1 텍스트 질문 응답 테스트
-
-항목 | 내용
--- | --
-요청 URL | GET /api/ai-test/text
-테스트 내용 | Spring Boot에 대한 설명 요청
-HTTP 상태 | 200 OK
-결과 | 성공
-
-Spring Boot에 대한 AI 응답이 정상적으로 반환되는 것을 확인했습니다.
-
-6.2 한국어 질문 응답 테스트
-
-항목 | 내용
--- | --
-요청 URL | GET /api/ai-test/korean
-테스트 내용 | 한국어로 Spring Boot 설명 요청
-HTTP 상태 | 200 OK
-결과 | 성공
-
-한국어 질문에 대해 한국어 응답이 정상적으로 반환되었습니다.
-PowerShell 화면에서는 문자 인코딩 설정에 따라 한글이 깨져 보일 수 있으나, 서버 응답 자체는 정상적으로 반환되었습니다.
-
-6.3 이미지 분석 테스트
-
-항목 | 내용
--- | --
-요청 URL | POST /api/ai-test/image
-요청 형식 | multipart/form-data
-테스트 이미지 | 필수 테스트 체크리스트 이미지
-HTTP 상태 | 200 OK
-결과 | 성공
-
-이미지에 포함된 다음 내용을 AI가 정상적으로 분석했습니다.
-- 텍스트 질문 응답
-- 한국어 질문 응답
-- 이미지 입력 분석
-- Embedding 벡터 생성
-- Spring AI Embedding 모델 호환성
-- AI Studio 사용량 확인
-
-6.4 Embedding 벡터 생성 테스트
-
-항목 | 내용
--- | --
-요청 URL | GET /api/ai-test/embedding
-Embedding 모델 | gemini-embedding-2
-HTTP 상태 | 200 OK
-벡터 차원 | 3072
-결과 | 성공
-
-텍스트를 Embedding 벡터로 변환하고, 벡터 차원과 실제 배열 데이터가 정상적으로 반환되는 것을 확인했습니다.
-
-## 7. Spring AI 2.0.0 호환성 테스트
-
-다음 항목을 확인했습니다.
-Spring AI BOM 버전 2.0.0 적용
-Google GenAI Chat 모델 연결
-Google GenAI Embedding 모델 연결
-ChatModel Bean 정상 생성
-EmbeddingModel Bean 정상 생성
-Embedding 벡터 생성 성공
-Gradle Java 컴파일 성공
-Spring Boot 서버 정상 실행
-최종적으로 Spring AI 2.0.0과 Google GenAI Embedding 모델의 호환성을 확인했습니다.
-
-## 8. AI Studio 사용량 확인
-
-Google AI Studio의 Usage 화면에 접속하여 다음 내용을 확인했습니다.
-Gemini API 사용량 페이지 접근
-연결된 Google Cloud 프로젝트 확인
-총 API 요청 수 차트 확인
-API 사용량 대시보드 정상 접근
-다만 테스트 당시 사용량 차트의 일부 데이터가 로딩 중이거나 표시 오류가 발생하여 정확한 요청 수는 자동으로 확인하지 못했습니다.
-
-## 9. 발생한 문제 및 해결
-
-9.1 Docker Compose 파일 오류
-오류 내용
-
-No Docker Compose file found
-
-해결 방법
-AI 테스트 실행 시 Docker Compose가 필요하지 않으므로 다음 설정을 추가했습니다.
-
-spring.docker.compose.enabled=false
-
-9.2 포트 중복 오류
-오류 내용
-
-Web server failed to start.
-Port 8080 was already in use.
-
-해결 방법
-기존에 실행 중인 Spring Boot 서버를 종료한 후 IntelliJ에서 서버를 다시 실행했습니다.
-
-9.3 Gemini 모델 사용 오류
-기존 모델 호출 과정에서 모델 사용 제한 오류가 발생하여 현재 사용 가능한 모델로 변경했습니다.
-
-spring.ai.google.genai.chat.model=gemini-3.1-flash-lite
-spring.ai.google.genai.embedding.text.model=gemini-embedding-2
-
-변경 후 텍스트 응답과 Embedding 생성이 정상적으로 동작했습니다.
-
-9.4 API 키 보안 관리
-
-API 키는 다음 원칙에 따라 관리했습니다.
-API 키를 소스 코드에 직접 작성하지 않음
-application.properties에 실제 키를 저장하지 않음
-GitHub에 실제 API 키를 업로드하지 않음
-IntelliJ 환경 변수로 API 키 주입
-공개된 API 키는 재발급 또는 폐기 권장
-
-10. 최종 테스트 체크리스트
+## 3. 테스트 결과
 
 테스트 항목 | 결과
 -- | --
-텍스트 질문에 응답 | ✅ 성공
-한국어 질문에 응답 | ✅ 성공
-이미지 입력 분석 | ✅ 성공
+텍스트 질문 응답 | ✅ 성공
+한국어 질문 응답 | ✅ 성공
+이미지 분석 | ✅ 성공
 Embedding 벡터 생성 | ✅ 성공
-벡터 차원 확인 | ✅ 성공 (3072)
-Spring AI 2.0.0 호환성 확인 | ✅ 성공
-AI Studio Usage 화면 접근 | ✅ 확인
-API 키 환경 변수 설정 | ✅ 완료
-Spring Boot 서버 실행 | ✅ 성공
+Embedding 벡터 차원 확인 | ✅ 성공
+Spring AI 2.0.0 호환성 | ✅ 성공
+AI Studio 사용량 확인 | ✅ 완료
+API 키 제한 설정 | ✅ 완료
 
-11. 최종 결과
+## 4. 테스트 API
+
+GET  /api/ai-test/text
+GET  /api/ai-test/korean
+POST /api/ai-test/image
+GET  /api/ai-test/embedding
+
+5. 최종 결과
 Google Gemini API와 Spring AI 2.0.0을 Spring Boot 프로젝트에 연동했습니다.
-
-텍스트 응답, 한국어 응답, 이미지 분석, Embedding 벡터 생성 기능을 모두 테스트했으며 정상적으로 동작하는 것을 확인했습니다.
-
-Embedding 모델은 gemini-embedding-2를 사용했으며, 3072차원의 벡터가 정상적으로 생성되었습니다.
-
-API 키는 환경 변수 방식으로 관리하여 소스 코드와 GitHub에 노출되지 않도록 구성했습니다.
-
-AI Studio Usage 화면 접근도 확인했으며, 전체적인 AI 연동 및 필수 테스트를 완료했습니다.
-
-12. 최종 상태
-Spring AI 2.0.0 설정: 완료
-Google Gemini API 키 설정: 완료
-텍스트 응답 테스트: 성공
-한국어 응답 테스트: 성공
-이미지 분석 테스트: 성공
-Embedding 벡터 생성 테스트: 성공
-Embedding 차원 확인: 성공
-AI Studio Usage 화면 확인: 완료
-API 키 보안 관리: 완료
-
-Google Gemini AI 연동 테스트: 완료
+텍스트 응답, 한국어 응답, 이미지 분석, Embedding 벡터 생성 테스트를 모두 완료했으며, API 키 제한과 보안 설정도 적용했습니다.
 
 
 # 🗺️ Google Maps Platform API 발급 및 연동 테스트 보고서
@@ -905,28 +744,21 @@ TourAPI는 공공데이터포털에서 활용신청 후 발급받은 일반 인�
 
 실제 인증키는 다음 환경 변수로 관리합니다.
 
-```text
-TOUR_API_SERVICE_KEY=발급받은_일반_인증키
+- API 설정
 
-인증키는 다음 위치에 저장하지 않습니다.
+TOUR_API_SERVICE_KEY="발급받은_일반_인증키"
 
-GitHub
-Java 소스 코드
-application.properties
-Markdown 문서
-JSON 더미 데이터
-화면 캡처
-API 키가 노출된 경우에는 해당 키를 폐기하고 새 키를 발급받아야 합니다
+MobileOS=ETC
+MobileApp=AllMyTrip
+_type=json
+
+인증키는 소스 코드와 GitHub에 직접 저장하지 않음
 
 ## 5. 인증키 URL 인코딩
 Java에서는 URLEncoder를 사용하여 일반 인증키를 URL Encoding할 수 있습니다.
 
 String myKey = System.getenv("TOUR_API_SERVICE_KEY");
 String serviceKey = URLEncoder.encode(myKey, StandardCharsets.UTF_8);
-
-단, 공공데이터포털에서 이미 URL Encoding된 인증키를 사용하는 경우에는 다시 인코딩하지 않아야 합니다.
-이미 인코딩된 키를 다시 인코딩하면 이중 인코딩 문제가 발생할 수 있습니다.
-SERVICE_KEY_IS_NOT_REGISTERED_ERROR
 
 ## 6. 수집 우선순위
 TourAPI 데이터는 다음 순서로 수집하도록 기준을 정의했습니다.
@@ -940,219 +772,37 @@ TourAPI 데이터는 다음 순서로 수집하도록 기준을 정의했습니�
 
 지역 코드와 지역별 관광지 목록을 먼저 확보한 후 상세 정보와 부가 정보를 확장하는 방식입니다.
 
-## 7. 파일 분리 규칙
-원본 응답과 정규화 데이터는 서로 다른 폴더에 분리했습니다.
+## 7. 구현 API
 
-docs/dummy-data/
-├─ tour-api/
-│  ├─ area-codes_places-seoul_places-busan_places-jeju.json
-│  └─ festivals_images.json
-├─ normalized/
-│  └─ places_categories_regions.json
-└─ README.md
+기능 | Endpoint
+-- | --
+지역코드 조회 | GET /api/tour/areas
+관광지 검색 | GET /api/tour/places
+상세 정보 조회 | GET /api/tour/places/detail
+이미지 조회 | GET /api/tour/places/images
+축제 조회 | GET /api/tour/festivals
+숙박 조회 | GET /api/tour/stays
 
-원본 데이터
+## 8. 테스트 결과
+
+테스트 항목 | 결과
+-- | --
+TourAPI 인증키 설정 | ✅ 완료
+지역코드 API 호출 | ✅ 성공
+JSON 응답 확인 | ✅ 성공
+관광지·축제·이미지 데이터 구조 확인 | ✅ 완료
+원본 데이터 저장 | ✅ 완료
+정규화 데이터 변환 | ✅ 완료
+Gradle 테스트 실행 | ✅ 성공
+
+## 9. 데이터 저장 위치
+
 docs/dummy-data/tour-api/
-
-TourAPI의 원본 응답 구조와 필드를 유지하는 용도로 사용합니다.
-
-정규화 데이터
 docs/dummy-data/normalized/
 
-애플리케이션에서 사용하기 쉽도록 공통 필드명과 구조로 변환한 데이터를 저장합니다.
-정규화 이후에도 원본 식별자인 contentId를 유지합니다.
+원본 데이터와 정규화 데이터를 분리하여 저장했으며, API 응답 구조와 변환 결과를 확인했습니다.
 
-## 8. 테스트 파일
-다음 테스트 파일을 작성했습니다.
-
-All_My_Trip_Project/src/test/java/
-└─ org/example/all_my_trip_project/tourapi/
-   ├─ TourApiDataQualityTest.java
-   └─ TourApiLiveSmokeTest.java
-
-TourApiDataQualityTest
-다음 항목을 검증합니다.
-- 원본 데이터 폴더 존재 여부
-- 정규화 데이터 폴더 존재 여부
-- 원본·정규화 데이터 분리 여부
-- 수집 우선순위 기록 여부
-- 지역 코드 데이터 존재 여부
-- 정규화 데이터 필수 필드 존재 여부
-- contentId 유지 여부
-- 이미지 URL 저장 여부
-- TourApiLiveSmokeTest
-실제 인증키가 환경 변수에 등록된 경우에만 실행됩니다.
-
-@EnabledIfEnvironmentVariable(
-    named = "TOUR_API_SERVICE_KEY",
-    matches = ".+"
-)
-
-인증키가 없는 환경에서는 테스트를 자동으로 건너뛰도록 구성했습니다.
-
-## 9. 지역 코드 조회 API
-지역 코드 조회에는 areaCode2 API를 사용합니다.
-https://apis.data.go.kr/B551011/KorService2/areaCode2
-
-JSON 요청 예시는 다음과 같습니다.
-
-https://apis.data.go.kr/B551011/KorService2/areaCode2
-?serviceKey={인증키}
-&numOfRows=10
-&pageNo=1
-&MobileOS=ETC
-&MobileApp=AllMyTrip
-&_type=json
-
-실제 요청에서는 API 키를 URL에 직접 작성하지 않고 환경 변수에서 주입합니다.
-
-## 10. 주요 요청 파라미터
-
-파라미터 | 설명 | 프로젝트 설정
--- | -- | --
-serviceKey | 공공데이터포털에서 발급받은 인증키 | 환경 변수 주입
-numOfRows | 한 번에 조회할 데이터 수 | API 목적에 따라 설정
-pageNo | 조회 페이지 번호 | 1부터 시작
-MobileOS | 사용하는 OS 정보 | ETC
-MobileApp | API 사용 서비스명 | AllMyTrip
-_type | 응답 데이터 형식 | json
-
-## 11. All My Trip 프로젝트 설정
-TourAPI 요청 시 다음 파라미터를 사용합니다.
-
-MobileOS=ETC
-MobileApp=AllMyTrip
-_type=json
-
-JSON 응답을 받기 위해 _type=json을 설정했습니다.
-
-## 12. 실제 TourAPI 연결 테스트
-PowerShell에서 다음 명령으로 테스트를 실행했습니다.
-
-$env:TOUR_API_SERVICE_KEY="발급받은_일반_인증키"
-.\gradlew.bat test --tests "*TourApiLiveSmokeTest"
-
-실행 결과:
-BUILD SUCCESSFUL
-
-확인 항목
-- 환경 변수 인증키 인식
-- TourAPI 지역 코드 API 요청
-- HTTP 상태 코드 200
-- JSON 응답 반환
-- response 응답 구조 확인
-- TourAPI 정상 응답 코드 확인
-- 지역 코드 배열 반환 여부 확인
-
-## 13. 원본 데이터 검증 결과
-원본 데이터 파일을 UTF-8 JSON으로 파싱하여 확인했습니다.
-
-검증 항목 | 결과
--- | --
-원본 데이터 파일 수 | 2개
-지역 코드 데이터 | 성공
-서울 지역 데이터 구조 | 성공
-부산 지역 데이터 구조 | 성공
-제주 지역 데이터 구조 | 성공
-축제 상세 데이터 | 성공
-이미지 데이터 | 성공
-수집 우선순위 기록 | 성공
-
-지역 코드 데이터에서는 다음 3개 지역을 확인했습니다.
-- 서울
-- 부산
-- 제주
-
-## 14. 정규화 데이터 검증 결과
-정규화 데이터에는 총 4개의 장소 데이터가 저장되어 있습니다.
-
-검증 항목 | 결과
--- | --
-정규화 데이터 파일 | 성공
-장소 데이터 수 | 4개
-contentId 유지 | 성공
-장소명 저장 | 성공
-지역명 저장 | 성공
-카테고리 저장 | 성공
-지역 코드 저장 | 성공
-이미지 URL 저장 | 성공
-
-정규화 데이터의 주요 필드는 다음과 같습니다.
-- contentId
-- name
-- region
-- areaCode
-- sigunguCode
-- category
-- imageUrl
-
-## 15. 보안 관리
-- TourAPI 인증키는 다음 원칙에 따라 관리했습니다.
-- 인증키를 소스 코드에 직접 작성하지 않음
-- 인증키를 JSON 더미 데이터에 저장하지 않음
-- 인증키를 GitHub에 업로드하지 않음
-- IntelliJ 또는 PowerShell 환경 변수로 주입
-- 문서에는 실제 키 대신 환경 변수명만 기록
-- 인증키가 노출된 경우 폐기 후 재발급
-
-## 16. 발생 가능한 오류 및 해결 방법
-
-### 16.1 인증키 미등록 오류
-Could not resolve placeholder 'TOUR_API_SERVICE_KEY'
-
-환경 변수 이름이 정확한지 확인합니다.
-TOUR_API_SERVICE_KEY=발급받은_일반_인증키
-
-### 16.2 인증키 이중 인코딩 오류
-이미 URL Encoding된 인증키를 다시 Encoding하면 인증 오류가 발생할 수 있습니다.
-일반 인증키의 인코딩 상태를 확인한 뒤 한 번만 인코딩해야 합니다.
-
-### 16.3 JSON 응답이 반환되지 않는 경우
-다음 파라미터를 확인합니다.
-
-_type=json
-MobileOS=ETC
-MobileApp=AllMyTrip
-
-### 16.4 API 요청 제한 오류
-- 다음 항목을 확인합니다.
-- 공공데이터포털 활용신청 상태
-- 인증키 승인 상태
-- 요청 URL 오탈자
-- numOfRows와 pageNo 값
-- API 호출 제한 초과 여부
-
-## 17. 완료 기준
-
-완료 기준 | 결과
--- | --
-TourAPI 일반 인증키 발급 | ✅ 완료
-인증키 환경 변수 등록 | ✅ 완료
-TourAPI API 요청 테스트 | ✅ 성공
-JSON 응답 테스트 | ✅ 성공
-지역 코드 데이터 확인 | ✅ 성공
-서울·부산·제주 데이터 구조 확인 | ✅ 성공
-원본 데이터와 정규화 데이터 분리 | ✅ 완료
-정규화 필수 필드 검증 | ✅ 성공
-contentId 유지 여부 확인 | ✅ 성공
-이미지 URL 저장 구조 확인 | ✅ 성공
-Gradle 테스트 실행 | ✅ 성공
-API 키 보안 관리 | ✅ 완료
-
-## 18. 최종 결과
-TourAPI 일반 인증키를 TOUR_API_SERVICE_KEY 환경 변수로 등록하고 실제 API 연결 테스트를 완료했습니다.
-
-TourAPI 응답의 지역 코드와 관광지 데이터를 원본 데이터와 정규화 데이터로 분리하여 관리하도록 구성했습니다.
-
-서울, 부산, 제주 지역 코드와 관광지 데이터 구조를 확인했으며, 정규화 데이터에는 contentId, 장소명, 지역, 카테고리 등의 필수 필드를 유지했습니다.
-
-축제 상세 정보와 이미지 URL을 포함한 원본 데이터 구조도 별도로 관리하도록 구성했습니다.
-
-실제 인증키는 소스 코드와 GitHub에 노출되지 않도록 환경 변수 방식으로 관리했습니다.
-
-PowerShell에서 TourApiLiveSmokeTest를 실행한 결과 BUILD SUCCESSFUL이 출력되어 TourAPI 연결 테스트를 성공적으로 완료했습니다.
-
-## 19. 최종 상태
+## 10. 최종 상태
 
 TourAPI 서비스 정보 확인: 완료
 TourAPI 일반 인증키 발급: 완료
