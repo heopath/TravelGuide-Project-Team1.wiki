@@ -67,7 +67,7 @@ PORTONE_API_SECRET=
 # 🤖 Google Gemini API 및 Spring AI 연동 테스트 보고서
 
 ## 1. 기본 정보
-
+<details>
 | 항목 | 내용 |
 |---|---|
 | 프로젝트명 | All My Trips |
@@ -78,11 +78,11 @@ PORTONE_API_SECRET=
 | 테스트 방식 | Spring Boot 서버 실행 후 REST API 호출 |
 | 서버 주소 | `http://localhost:8080` |
 | 최종 결과 | 주요 AI 기능 테스트 완료 |
-
+</details>
 ---
 
 ## 2. 작업 목적
-
+<details>
 All My Trips 프로젝트에 Google Gemini API와 Spring AI를 연동하고, 다음 기능이 정상적으로 동작하는지 확인했습니다.
 
 - 텍스트 질문에 대한 AI 응답
@@ -91,9 +91,9 @@ All My Trips 프로젝트에 Google Gemini API와 Spring AI를 연동하고, 다
 - Embedding 벡터 생성
 - Spring AI 2.0.0 Embedding 모델 호환성 확인
 - Google AI Studio 사용량 화면 확인
-
+</details>
 ---
-
+<details>
 ## 3. 사용 기술 및 모델
 
 | 항목 | 내용 |
@@ -108,9 +108,12 @@ All My Trips 프로젝트에 Google Gemini API와 Spring AI를 연동하고, 다
 API 키는 소스 코드나 GitHub에 직접 작성하지 않고 IntelliJ 실행 환경 변수로 관리했습니다.
 
 GEMINI_API_KEY=실제 API 키
+</details>
 
-## 3. 테스트 결과
+---
 
+## 4. 테스트 결과
+<details>
 테스트 항목 | 결과
 -- | --
 텍스트 질문 응답 | ✅ 성공
@@ -121,13 +124,18 @@ Embedding 벡터 차원 확인 | ✅ 성공
 Spring AI 2.0.0 호환성 | ✅ 성공
 AI Studio 사용량 확인 | ✅ 완료
 API 키 제한 설정 | ✅ 완료
+</details>
 
-## 4. 테스트 API
+---
+
+<details>
+## 5. 테스트 API
 
 GET  /api/ai-test/text
 GET  /api/ai-test/korean
 POST /api/ai-test/image
 GET  /api/ai-test/embedding
+</details>
 
 5. 최종 결과
 Google Gemini API와 Spring AI 2.0.0을 Spring Boot 프로젝트에 연동했습니다.
