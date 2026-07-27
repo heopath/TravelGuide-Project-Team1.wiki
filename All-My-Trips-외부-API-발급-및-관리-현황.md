@@ -66,7 +66,8 @@ PORTONE_API_SECRET=
 
 # 🤖 Google Gemini API 및 Spring AI 연동 테스트 보고서
 
-## <details> 1. 기본 정보
+<details>
+<summary><b>1. 기본 정보</b></summary>
 
 | 항목 | 내용 |   
 |---|---|   
