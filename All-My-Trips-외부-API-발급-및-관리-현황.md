@@ -21,7 +21,7 @@
 
 | API | 발급 상태 | 키 별칭 | 마지막 4자리 | 제한 설정 | 호출 테스트 |
 |---|---|---|---|---|---|
-| Gemini API | ⬜ 미발급 | - | - | ⬜ 미완료 | ⬜ 미완료 |
+| Gemini API | ✅ 발급 완료 | `all-my-trips-gemini-dev-hans` | 별도기록 | ✅ 완료 | ✅ 성공  |
 | Google Maps Browser Key | ✅ 발급 완료 | `all-my-trips-maps-browser-dev-ywhong` | 별도 기록 | ✅ 완료 | ✅ 성공 |
 | Google Maps Server Key | ✅ 발급 완료 | `all-my-trips-maps-server-dev-ywhong` | 별도 기록 | ✅ 완료 | ✅ 성공 |
 | TourAPI | ⬜ 미발급 | - | - | ⬜ 미완료 | ⬜ 미완료 |
@@ -63,6 +63,237 @@ PORTONE_API_SECRET=
 - 문서에는 Key 별칭, 마지막 4자리, 제한 설정 여부 및 테스트 결과만 기록합니다.
 
 ---
+
+# 🤖 Google Gemini API 및 Spring AI 연동 테스트 보고서
+
+## 1. 기본 정보
+
+| 항목 | 내용 |
+|---|---|
+| 프로젝트명 | All My Trips |
+| 담당 업무 | Google Gemini API 및 Spring AI 연동 테스트 |
+| 담당자 | 한성주 |
+| 작업일 | 2026-07-27 |
+| 개발 환경 | Java 21, Spring Boot 4.0.7, Spring AI 2.0.0, IntelliJ IDEA |
+| 테스트 방식 | Spring Boot 서버 실행 후 REST API 호출 |
+| 서버 주소 | `http://localhost:8080` |
+| 최종 결과 | 주요 AI 기능 테스트 완료 |
+
+---
+
+## 2. 작업 목적
+
+All My Trips 프로젝트에 Google Gemini API와 Spring AI를 연동하고, 다음 기능이 정상적으로 동작하는지 확인했습니다.
+
+- 텍스트 질문에 대한 AI 응답
+- 한국어 질문에 대한 AI 응답
+- 이미지 입력 분석
+- Embedding 벡터 생성
+- Spring AI 2.0.0 Embedding 모델 호환성 확인
+- Google AI Studio 사용량 화면 확인
+
+---
+
+## 3. 사용 기술 및 모델
+
+| 항목 | 내용 |
+|---|---|
+| AI 플랫폼 | Google Gemini API |
+| Spring AI 버전 | `2.0.0` |
+| Chat 모델 | `gemini-3.1-flash-lite` |
+| Embedding 모델 | `gemini-embedding-2` |
+| 인증 방식 | `GEMINI_API_KEY` 환경 변수 |
+| 실행 프로필 | `ai` |
+
+API 키는 소스 코드나 GitHub에 직접 작성하지 않고 IntelliJ 실행 환경 변수로 관리했습니다.
+
+```text
+GEMINI_API_KEY=실제 API 키
+
+## 4. 구현 파일
+
+AI 테스트를 위해 다음 Controller와 Service를 작성했습니다.
+src/main/java/org/example/all_my_trip_project/presentation/ai/AiTestController.java
+src/main/java/org/example/all_my_trip_project/presentation/ai/AiTestService.java
+
+Spring AI 설정 파일:
+src/main/resources/application-ai.properties
+
+주요 테스트 엔드포인트:
+HTTP Method | URL | 기능
+-- | -- | --
+GET | /api/ai-test/text | 텍스트 응답 테스트
+GET | /api/ai-test/korean | 한국어 응답 테스트
+POST | /api/ai-test/image | 이미지 분석 테스트
+GET | /api/ai-test/embedding | Embedding 벡터 생성 테스트
+
+## 5. Spring AI 설정
+
+application-ai.properties:
+
+spring.ai.model.chat=google-genai
+spring.ai.model.embedding.text=google-genai
+
+spring.ai.google.genai.embedding.api-key=${GEMINI_API_KEY}
+spring.ai.google.genai.chat.model=gemini-3.1-flash-lite
+spring.ai.google.genai.embedding.text.model=gemini-embedding-2
+
+Spring AI 2.0.0 의존성도 정상적으로 적용했습니다.
+springAiVersion = "2.0.0"
+
+## 6. 기능 테스트 결과
+
+6.1 텍스트 질문 응답 테스트
+
+항목 | 내용
+-- | --
+요청 URL | GET /api/ai-test/text
+테스트 내용 | Spring Boot에 대한 설명 요청
+HTTP 상태 | 200 OK
+결과 | 성공
+
+Spring Boot에 대한 AI 응답이 정상적으로 반환되는 것을 확인했습니다.
+
+6.2 한국어 질문 응답 테스트
+
+항목 | 내용
+-- | --
+요청 URL | GET /api/ai-test/korean
+테스트 내용 | 한국어로 Spring Boot 설명 요청
+HTTP 상태 | 200 OK
+결과 | 성공
+
+한국어 질문에 대해 한국어 응답이 정상적으로 반환되었습니다.
+PowerShell 화면에서는 문자 인코딩 설정에 따라 한글이 깨져 보일 수 있으나, 서버 응답 자체는 정상적으로 반환되었습니다.
+
+6.3 이미지 분석 테스트
+
+항목 | 내용
+-- | --
+요청 URL | POST /api/ai-test/image
+요청 형식 | multipart/form-data
+테스트 이미지 | 필수 테스트 체크리스트 이미지
+HTTP 상태 | 200 OK
+결과 | 성공
+
+이미지에 포함된 다음 내용을 AI가 정상적으로 분석했습니다.
+- 텍스트 질문 응답
+- 한국어 질문 응답
+- 이미지 입력 분석
+- Embedding 벡터 생성
+- Spring AI Embedding 모델 호환성
+- AI Studio 사용량 확인
+
+6.4 Embedding 벡터 생성 테스트
+
+항목 | 내용
+-- | --
+요청 URL | GET /api/ai-test/embedding
+Embedding 모델 | gemini-embedding-2
+HTTP 상태 | 200 OK
+벡터 차원 | 3072
+결과 | 성공
+
+텍스트를 Embedding 벡터로 변환하고, 벡터 차원과 실제 배열 데이터가 정상적으로 반환되는 것을 확인했습니다.
+
+## 7. Spring AI 2.0.0 호환성 테스트
+
+다음 항목을 확인했습니다.
+Spring AI BOM 버전 2.0.0 적용
+Google GenAI Chat 모델 연결
+Google GenAI Embedding 모델 연결
+ChatModel Bean 정상 생성
+EmbeddingModel Bean 정상 생성
+Embedding 벡터 생성 성공
+Gradle Java 컴파일 성공
+Spring Boot 서버 정상 실행
+최종적으로 Spring AI 2.0.0과 Google GenAI Embedding 모델의 호환성을 확인했습니다.
+
+## 8. AI Studio 사용량 확인
+
+Google AI Studio의 Usage 화면에 접속하여 다음 내용을 확인했습니다.
+Gemini API 사용량 페이지 접근
+연결된 Google Cloud 프로젝트 확인
+총 API 요청 수 차트 확인
+API 사용량 대시보드 정상 접근
+다만 테스트 당시 사용량 차트의 일부 데이터가 로딩 중이거나 표시 오류가 발생하여 정확한 요청 수는 자동으로 확인하지 못했습니다.
+
+## 9. 발생한 문제 및 해결
+
+9.1 Docker Compose 파일 오류
+오류 내용
+
+No Docker Compose file found
+
+해결 방법
+AI 테스트 실행 시 Docker Compose가 필요하지 않으므로 다음 설정을 추가했습니다.
+
+spring.docker.compose.enabled=false
+
+9.2 포트 중복 오류
+오류 내용
+
+Web server failed to start.
+Port 8080 was already in use.
+
+해결 방법
+기존에 실행 중인 Spring Boot 서버를 종료한 후 IntelliJ에서 서버를 다시 실행했습니다.
+
+9.3 Gemini 모델 사용 오류
+기존 모델 호출 과정에서 모델 사용 제한 오류가 발생하여 현재 사용 가능한 모델로 변경했습니다.
+
+spring.ai.google.genai.chat.model=gemini-3.1-flash-lite
+spring.ai.google.genai.embedding.text.model=gemini-embedding-2
+
+변경 후 텍스트 응답과 Embedding 생성이 정상적으로 동작했습니다.
+
+9.4 API 키 보안 관리
+
+API 키는 다음 원칙에 따라 관리했습니다.
+API 키를 소스 코드에 직접 작성하지 않음
+application.properties에 실제 키를 저장하지 않음
+GitHub에 실제 API 키를 업로드하지 않음
+IntelliJ 환경 변수로 API 키 주입
+공개된 API 키는 재발급 또는 폐기 권장
+
+10. 최종 테스트 체크리스트
+
+테스트 항목 | 결과
+-- | --
+텍스트 질문에 응답 | ✅ 성공
+한국어 질문에 응답 | ✅ 성공
+이미지 입력 분석 | ✅ 성공
+Embedding 벡터 생성 | ✅ 성공
+벡터 차원 확인 | ✅ 성공 (3072)
+Spring AI 2.0.0 호환성 확인 | ✅ 성공
+AI Studio Usage 화면 접근 | ✅ 확인
+API 키 환경 변수 설정 | ✅ 완료
+Spring Boot 서버 실행 | ✅ 성공
+
+11. 최종 결과
+Google Gemini API와 Spring AI 2.0.0을 Spring Boot 프로젝트에 연동했습니다.
+
+텍스트 응답, 한국어 응답, 이미지 분석, Embedding 벡터 생성 기능을 모두 테스트했으며 정상적으로 동작하는 것을 확인했습니다.
+
+Embedding 모델은 gemini-embedding-2를 사용했으며, 3072차원의 벡터가 정상적으로 생성되었습니다.
+
+API 키는 환경 변수 방식으로 관리하여 소스 코드와 GitHub에 노출되지 않도록 구성했습니다.
+
+AI Studio Usage 화면 접근도 확인했으며, 전체적인 AI 연동 및 필수 테스트를 완료했습니다.
+
+12. 최종 상태
+Spring AI 2.0.0 설정: 완료
+Google Gemini API 키 설정: 완료
+텍스트 응답 테스트: 성공
+한국어 응답 테스트: 성공
+이미지 분석 테스트: 성공
+Embedding 벡터 생성 테스트: 성공
+Embedding 차원 확인: 성공
+AI Studio Usage 화면 확인: 완료
+API 키 보안 관리: 완료
+
+Google Gemini AI 연동 테스트: 완료
+
 
 # 🗺️ Google Maps Platform API 발급 및 연동 테스트 보고서
 
