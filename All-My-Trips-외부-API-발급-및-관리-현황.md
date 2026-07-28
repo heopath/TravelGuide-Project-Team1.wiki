@@ -140,9 +140,9 @@ API 키 제한 설정 | ✅ 완료
 <details>
 <summary><b>🔌 5. 테스트 API</b></summary>
 
-GET  /api/ai-test/text
-GET  /api/ai-test/korean
-POST /api/ai-test/image
+GET  /api/ai-test/text   
+GET  /api/ai-test/korean    
+POST /api/ai-test/image   
 GET  /api/ai-test/embedding
 
 </details>
