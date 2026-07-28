@@ -1,5 +1,20 @@
 # All My Trips — Figma 화면 기능 명세
 
+## 프로젝트 운영 문서 바로가기
+
+현재 개발·배포·DB·도메인 운영 현황은 아래 문서에서 확인합니다.
+
+- [[프로젝트 운영 및 진행 현황|프로젝트-운영-및-진행-현황]]
+- [[AWS EC2와 GitHub Actions 자동배포|AWS-EC2-GitHub-Actions-자동배포]]
+- [[PostgreSQL RDS와 DBeaver SSH 터널 연결|PostgreSQL-RDS-DBeaver-SSH-터널-연결]]
+- [[도메인·Cloudflare·Nginx·HTTPS 설정|도메인-Cloudflare-Nginx-HTTPS]]
+- [[AWS EC2·RDS 비용 절감 Scheduler|AWS-EC2-RDS-비용-절감-Scheduler]]
+- [[팀 업무분담 및 개발 규칙|팀-업무분담-및-개발-규칙]]
+- [[외부 API 발급 및 관리 현황|All-My-Trips-외부-API-발급-및-관리-현황]]
+- [[아이디어 및 개선 제안|아이디어-및-개선-제안]]
+
+> 보안 원칙: 실제 비밀번호, API Key, Access Key, Private Key는 Wiki에 기록하지 않습니다.
+
 > AI 기반 맞춤형 여행 가이드 및 통합 예약 플랫폼  
 > AI 가이드: **마이티(Mighty)**  
 > 태그라인: **여행의 모든 것, 마이티와 함께**  

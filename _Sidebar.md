@@ -1,0 +1,18 @@
+## All My Trips Wiki
+
+- [[Home]]
+- [[프로젝트 운영 및 진행 현황|프로젝트-운영-및-진행-현황]]
+
+### 개발
+
+- [[팀 업무분담 및 개발 규칙|팀-업무분담-및-개발-규칙]]
+- [[외부 API 발급 및 관리 현황|All-My-Trips-외부-API-발급-및-관리-현황]]
+- [[아이디어 및 개선 제안|아이디어-및-개선-제안]]
+
+### 인프라
+
+- [[EC2·GitHub Actions 자동배포|AWS-EC2-GitHub-Actions-자동배포]]
+- [[PostgreSQL RDS·DBeaver 연결|PostgreSQL-RDS-DBeaver-SSH-터널-연결]]
+- [[도메인·Cloudflare·HTTPS|도메인-Cloudflare-Nginx-HTTPS]]
+- [[EC2·RDS 비용 절감 Scheduler|AWS-EC2-RDS-비용-절감-Scheduler]]
+
