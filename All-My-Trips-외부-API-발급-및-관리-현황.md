@@ -159,7 +159,8 @@ Google Gemini API와 Spring AI 2.0.0을 Spring Boot 프로젝트에 연동했습
 
 # 🗺️ Google Maps Platform API 발급 및 연동 테스트 보고서
 
-## 1. 기본 정보
+<details>
+<summary><b>📋 1. 기본 정보</b></summary>
 
 | 항목 | 내용 |
 |---|---|
@@ -172,9 +173,12 @@ Google Gemini API와 Spring AI 2.0.0을 Spring Boot 프로젝트에 연동했습
 | 테스트 주소 | `http://localhost:8080/map-test` |
 | 최종 결과 | ✅ 발급 및 테스트 완료 |
 
+</details>
+
 ---
 
-## 2. 작업 목적
+<details>
+<summary><b>🎯 2. 작업 목적</b></summary>
 
 All My Trips 여행 가이드 웹사이트에서 지도와 장소 정보를 제공하기 위해 Google Maps Platform을 설정하고 Spring Boot 프로젝트와 연동하였습니다.
 
@@ -192,9 +196,12 @@ All My Trips 여행 가이드 웹사이트에서 지도와 장소 정보를 제�
 
 본 테스트는 단순히 API Key 발급 여부만 확인하는 것이 아니라, 실제 Spring Boot 프로젝트에서 각 API 요청이 정상적으로 처리되는지 확인하는 것을 목적으로 진행하였습니다.
 
+</details>
+
 ---
 
-## 3. 활성화한 API
+<details>
+<summary><b>🛠️ 3. 활성화한 API</b></summary>
 
 - [x] Maps JavaScript API
 - [x] Places API (New)
@@ -206,13 +213,17 @@ All My Trips 여행 가이드 웹사이트에서 지도와 장소 정보를 제�
 | Places API (New) | Spring Boot 서버 | 식당, 관광지, 건물 등의 장소 검색 | ✅ 성공 |
 | Routes API | Spring Boot 서버 | 출발지와 도착지 사이의 이동 거리 및 예상 시간 계산 | ✅ 성공 |
 
+</details>
+
 ---
 
-## 4. API Key 발급 및 분리
+<details>
+<summary><b>🛠️ 4. API Key 발급 및 분리</b></summary>
 
 Google Maps API Key는 사용 위치와 보안 수준에 따라 Browser Key와 Server Key로 분리하였습니다.
 
-### 4.1 Browser Key 발급
+<details>
+<summary><b>1️⃣ 4.1 Browser Key 발급</b></summary>  
 
 | 항목 | 내용 |
 |---|---|
@@ -239,9 +250,13 @@ Browser Key는 브라우저에서 사용되므로 개발자 도구에서 확인�
 
 따라서 Key 자체를 숨기는 방식이 아니라, 허용된 웹사이트와 사용할 수 있는 API를 제한하는 방식으로 보안을 적용하였습니다.
 
+</details>
+
 ---
 
-### 4.2 Server Key 발급
+<details>
+<summary><b>2️⃣ 4.2 Server Key 발급</b></summary>
+
 
 | 항목 | 내용 |
 |---|---|
@@ -266,11 +281,16 @@ Browser Key는 브라우저에서 사용되므로 개발자 도구에서 확인�
 
 Server Key는 HTML 또는 JavaScript에 전달하지 않고 Spring Boot 서버 내부에서만 사용하도록 구성하였습니다.
 
+</details>
+
+</details>
+
 ---
 
-## 5. Spring Boot 환경 설정
+## ⚙️5. Spring Boot 환경 설정
 
-### 5.1 `application.properties`
+<details>
+<summary><b> 1️⃣ 5.1 `application.properties`</b></summary> 
 
 ```properties
 external.google.maps.browser-key=${GOOGLE_MAPS_BROWSER_KEY}
@@ -279,9 +299,12 @@ external.google.maps.server-key=${GOOGLE_MAPS_SERVER_KEY}
 
 실제 API Key 값을 설정 파일에 직접 작성하지 않고, 환경 변수를 통해 주입하도록 구성하였습니다.
 
+</details>
+
 ---
 
-### 5.2 IntelliJ 환경 변수
+<details>
+<summary><b>2️⃣ 5.2 IntelliJ 환경 변수</b></summary>
 
 환경 변수는 다음 위치에서 등록하였습니다.
 
@@ -300,9 +323,12 @@ GOOGLE_MAPS_SERVER_KEY=서버용 실제 Key
 
 > 실제 Key 값은 본 문서에 작성하지 않습니다.
 
+</details>
+
 ---
 
-### 5.3 보안 관리 방식
+<details>
+<summary><b>3️⃣ 5.3 보안 관리 방식</b></summary>
 
 - 실제 Key를 `application.properties`에 직접 작성하지 않음
 - 실제 Key를 HTML 또는 JavaScript에 하드코딩하지 않음
@@ -312,11 +338,16 @@ GOOGLE_MAPS_SERVER_KEY=서버용 실제 Key
 - 문서에는 Key 별칭과 사용 목적만 기록
 - Server Key는 Spring Boot 서버 내부에서만 사용
 
+</details>
+</details>
+
 ---
 
-## 6. Server API 발급 및 연동 테스트
+<details>
+<summary><b>🧪 6. Server API 발급 및 연동 테스트</b></summary>
 
-### 6.1 Server API 구성
+<details>
+<summary><b>1️⃣ 6.1 Server API 구성</b></summary>
 
 Spring Boot 서버에서 다음 Google Maps API를 REST 방식으로 호출하도록 구성하였습니다.
 
@@ -327,9 +358,13 @@ Spring Boot 서버에서 다음 Google Maps API를 REST 방식으로 호출하�
 
 Server API 요청에는 `GOOGLE_MAPS_SERVER_KEY` 환경 변수에 등록된 Server Key를 사용하였습니다.
 
+</details>
+
 ---
 
-### 6.2 Server API 요청 흐름
+<details>
+<summary><b>2️⃣ 6.2 Server API 요청 흐름</b></summary>
+
 
 ```text
 사용자가 장소명을 입력한다.
@@ -349,9 +384,12 @@ Spring Boot가 Google Routes API를 호출한다.
 브라우저 화면과 지도에 결과를 표시한다.
 ```
 
+</details>
+
 ---
 
-### 6.3 Server API 테스트 항목
+<details>
+<summary><b>3️⃣ 6.3 Server API 테스트 항목</b></summary>
 
 - Places API REST 요청
 - Routes API REST 요청
@@ -364,9 +402,12 @@ Spring Boot가 Google Routes API를 호출한다.
 - Encoded Polyline 수신 확인
 - 서버 응답을 브라우저 화면에 출력
 
+</details>
+
 ---
 
-### 6.4 Server API 테스트 결과
+<details>
+<summary><b>4️⃣ 6.4 Server API 테스트 결과</b></summary>
 
 | 테스트 항목 | 결과 |
 |---|---|
@@ -382,9 +423,14 @@ Spring Boot가 Google Routes API를 호출한다.
 | Encoded Polyline 수신 | ✅ 성공 |
 | Spring Boot 연동 | ✅ 성공 |
 
+</details>
+
+</details>
+
 ---
 
-## 7. 테스트 화면 구성
+<details>
+<summary><b>🧩 7. 테스트 화면 구성</b></summary>
 
 테스트 페이지에는 다음 기능을 하나의 화면에 구성하였습니다.
 
@@ -403,11 +449,15 @@ Spring Boot가 Google Routes API를 호출한다.
 
 사용자는 위도와 경도를 직접 입력하지 않고, 실제 서비스 이용 방식과 동일하게 식당명, 관광지명 또는 건물명을 검색하여 장소를 선택하도록 구현하였습니다.
 
+</details>
+
 ---
 
-## 8. 기능 테스트 결과
+<details>
+<summary><b>🔌 8. 기능 테스트 결과</b></summary>
 
-### 8.1 지도 표시 테스트
+<details>
+<summary><b>1️⃣ 8.1 지도 표시 테스트</b></summary>
 
 | 항목 | 내용 |
 |---|---|
@@ -427,9 +477,12 @@ Spring Boot가 Google Routes API를 호출한다.
 
 Google 지도가 정상적으로 출력되었으며 지도 이동, 확대, 축소, 마커 표시 및 경로선 표시 기능이 정상적으로 작동하였습니다.
 
+</details>
+
 ---
 
-### 8.2 장소 검색 테스트
+<details>
+<summary><b>2️⃣ 8.2 장소 검색 테스트</b></summary>
 
 | 항목 | 내용 |
 |---|---|
@@ -479,9 +532,12 @@ Spring Boot가 Places API를 호출한다.
 
 선택된 장소의 위도와 경도가 정상적으로 수신되었으며, 지도 이동 및 마커 표시도 정상적으로 작동하였습니다.
 
+</details>
+
 ---
 
-### 8.3 경로 계산 테스트
+<details>
+<summary><b>3️⃣ 8.3 경로 계산 테스트</b></summary>
 
 | 항목 | 내용 |
 |---|---|
@@ -530,9 +586,12 @@ Spring Boot가 Routes API를 호출한다.
 
 각 교통수단의 결과를 개별적으로 표시하였으며, 사용자가 선택한 경로를 지도에서 확인할 수 있도록 구현하였습니다.
 
+</details>
+
 ---
 
-## 9. 사용자 동작 흐름
+<details>
+<summary><b>🌊 9. 사용자 동작 흐름</b></summary>
 
 ```text
 사용자가 출발지 건물명을 입력한다.
@@ -558,11 +617,15 @@ Routes API를 통해 교통수단별 경로를 계산한다.
 선택한 경로를 지도에서 확인한다.
 ```
 
+</details>
+
 ---
 
-## 10. 발생 오류 및 해결
+<details>
+<summary><b>💡 10. 발생 오류 및 해결</b></summary>
 
-### 10.1 환경 변수 인식 오류
+<details>
+<summary><b>1️⃣ 10.1 환경 변수 인식 오류</b></summary>
 
 #### 오류 내용
 
@@ -585,9 +648,12 @@ GOOGLE_MAPS_SERVER_KEY=Server Key 실제 값
 
 수정 후 Spring Boot 애플리케이션이 정상적으로 실행되었습니다.
 
+</details>
+
 ---
 
-### 10.2 Routes API 권한 오류
+<details>
+<summary><b>2️⃣ 10.2 Routes API 권한 오류</b></summary>
 
 #### 오류 내용
 
@@ -612,9 +678,11 @@ Server Key의 API 제한 또는 IntelliJ에 등록된 Server Key 값이 정확�
 
 수정 후 Routes API REST 요청과 경로 계산 기능이 정상적으로 작동하였습니다.
 
+</details>
+
 ---
 
-## 11. 보안 및 비용 관리
+##📋 11. 보안 및 비용 관리
 
 ### 11.1 보안 설정
 
