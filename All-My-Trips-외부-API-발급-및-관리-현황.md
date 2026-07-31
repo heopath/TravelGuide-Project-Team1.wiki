@@ -1150,3 +1150,5 @@ await payment.requestPayment({
 ⬜ 결제 취소 API
 
 </details>
+
+---
