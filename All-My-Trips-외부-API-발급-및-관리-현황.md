@@ -983,7 +983,8 @@ TourAPI 연동 및 데이터 검증 테스트: 완료
 
 # 💳 Toss Payments 결제 API 연동
 
-## 개요
+<details>
+<summary><b>개요</b></summary>
 
 All My Trips 프로젝트는 Toss Payments API를 이용하여 테스트 결제 기능을 구현하였다.
 
