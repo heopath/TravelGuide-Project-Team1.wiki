@@ -991,6 +991,8 @@ All My Trips 프로젝트는 Toss Payments API를 이용하여 테스트 결제 
 사용자는 결제 버튼을 클릭하면 Toss Payments 결제창이 실행되며,
 테스트 카드로 결제를 진행할 수 있다.
 
+</details>
+
 ---
 
 <details>
