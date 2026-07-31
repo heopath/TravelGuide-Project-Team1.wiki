@@ -287,7 +287,8 @@ Server Key는 HTML 또는 JavaScript에 전달하지 않고 Spring Boot 서버 �
 
 ---
 
-## ⚙️5. Spring Boot 환경 설정
+<details>
+<summary><b> ⚙️5. Spring Boot 환경 설정</b></summary> 
 
 <details>
 <summary><b> 1️⃣ 5.1 `application.properties`</b></summary> 
@@ -587,6 +588,7 @@ Spring Boot가 Routes API를 호출한다.
 각 교통수단의 결과를 개별적으로 표시하였으며, 사용자가 선택한 경로를 지도에서 확인할 수 있도록 구현하였습니다.
 
 </details>
+</details>
 
 ---
 
@@ -679,12 +681,15 @@ Server Key의 API 제한 또는 IntelliJ에 등록된 Server Key 값이 정확�
 수정 후 Routes API REST 요청과 경로 계산 기능이 정상적으로 작동하였습니다.
 
 </details>
+</details>
 
 ---
 
-##📋 11. 보안 및 비용 관리
+<details>
+<summary><b>📋 11. 보안 및 비용 관리</b></summary>
 
-### 11.1 보안 설정
+<details>
+<summary><b>1️⃣ 11.1 보안 설정</b></summary>
 
 - [x] Browser Key와 Server Key 분리
 - [x] Browser Key에 HTTP Referrer 제한 적용
@@ -697,9 +702,12 @@ Server Key의 API 제한 또는 IntelliJ에 등록된 Server Key 값이 정확�
 - [x] 환경 변수 방식으로 Key 관리
 - [x] 개발용 Key와 배포용 Key 분리 예정
 
+</details>
+
 ---
 
-### 11.2 비용 및 할당량 확인
+<details>
+<summary><b>2️⃣ 11.2 비용 및 할당량 확인</b></summary>
 
 - [x] Google Cloud 결제 계정 연결
 - [x] 무료 크레딧 상태 확인
@@ -708,9 +716,13 @@ Server Key의 API 제한 또는 IntelliJ에 등록된 Server Key 값이 정확�
 - [x] 결제 및 예산 알림 확인
 - [x] 사용하지 않는 API 비활성화 여부 확인
 
+</details>
+</details>
+
 ---
 
-## 12. 완료 기준 확인
+<details>
+<summary><b>✅ 12. 완료 기준 확인</b></summary>
 
 | 완료 기준 | 결과 |
 |---|---|
@@ -734,9 +746,12 @@ Server Key의 API 제한 또는 IntelliJ에 등록된 Server Key 값이 정확�
 | 결제 및 예산 알림 확인 | ✅ 완료 |
 | 요청량 및 할당량 확인 | ✅ 완료 |
 
+</details>
+
 ---
 
-## 13. 최종 결과
+<details>
+<summary><b>📊 13. 최종 결과</b></summary>
 
 > Google Maps Platform에서 Maps JavaScript API, Places API (New), Routes API를 활성화하였습니다.
 
@@ -750,9 +765,12 @@ Server Key의 API 제한 또는 IntelliJ에 등록된 Server Key 값이 정확�
 
 > 지도 표시, 장소 검색, 출발지·도착지 선택, 도보·자동차·대중교통별 거리 및 예상 시간 계산, 경로 지도 표시 기능을 테스트하였으며 모두 정상적으로 작동함을 확인하였습니다.
 
+</details>
+
 ---
 
-## 14. 최종 상태
+<details>
+<summary><b>🏁 14. 최종 상태</b></summary>
 
 ```text
 Google Cloud 프로젝트 생성: 완료
@@ -781,6 +799,8 @@ JSON 응답 수신: 성공
 비용 및 할당량 확인: 완료
 Google Maps Platform 최종 검수: 완료
 ```
+
+</details>
 
 ---
 
@@ -972,7 +992,8 @@ All My Trips 프로젝트는 Toss Payments API를 이용하여 테스트 결제 
 
 ---
 
-## 1. 기본 정보
+<details>
+<summary><b>📋 1. 기본 정보</b></summary>
 
 | 항목 | 내용 |
 |------|------|
@@ -984,9 +1005,12 @@ All My Trips 프로젝트는 Toss Payments API를 이용하여 테스트 결제 
 | API 방식 | API 개별 연동 |
 | 테스트 키 | test_ck / test_sk |
 
+</details>
+
 ---
 
-# 2. 구현 구조
+<details>
+<summary><b>🛠️ 2. 구현 구조</b></summary>
 
 ```
 사용자
@@ -1024,9 +1048,12 @@ Spring Boot 서버
 DB 저장(예정)
 ```
 
+</details>
+
 ---
 
-# 3. 결제 요청
+<details>
+<summary><b>🙏 3. 결제 요청</b></summary>
 
 JavaScript에서 Toss Payments API 개별 연동 키 (클라이언트키)를 이용하여 결제창을 호출한다.
 
@@ -1048,9 +1075,12 @@ await payment.requestPayment({
 });
 ```
 
+</details>
+
 ---
 
-# 4. 결제 성공
+<details>
+<summary><b>✨ 4. 결제 성공</b></summary>
 
 결제가 완료되면 Success URL로 이동하며
 다음 정보가 전달된다.
@@ -1070,9 +1100,12 @@ await payment.requestPayment({
 &amount=30000
 ```
 
+</details>
+
 ---
 
-# 5. 결제 실패
+<details>
+<summary><b>😞 5. 결제 실패</b></summary>
 
 결제가 실패하면 Fail URL로 이동한다.
 
@@ -1082,16 +1115,22 @@ await payment.requestPayment({
 /payment/fail
 ```
 
+</details>
+
 ---
 
-# 6. 테스트 카드
+<details>
+<summary><b>📝 6. 테스트 카드</b></summary>
 
 토스페이먼츠에서 제공하는 테스트 카드번호를 이용하여
 실제 결제 없이 테스트를 수행하였다.
 
+</details>
+
 ---
 
-# 7.구현 결과
+<details>
+<summary><b>✅ 7.구현 결과</b></summary>
 
 ✅ Toss Payments API 개별 연동 키 연동
 
@@ -1106,3 +1145,5 @@ await payment.requestPayment({
 ⬜ 결제 내역 DB 저장
 
 ⬜ 결제 취소 API
+
+</details>
