@@ -10,6 +10,7 @@
 - [[도메인·Cloudflare·Nginx·HTTPS 설정|도메인-Cloudflare-Nginx-HTTPS]]
 - [[AWS EC2·RDS 비용 절감 Scheduler|AWS-EC2-RDS-비용-절감-Scheduler]]
 - [[팀 업무분담 및 개발 규칙|팀-업무분담-및-개발-규칙]]
+- [[Redis 장소 상세 캐시 적용|Redis-장소-상세-캐시-적용]]
 - [[외부 API 발급 및 관리 현황|All-My-Trips-외부-API-발급-및-관리-현황]]
 - [[아이디어 및 개선 제안|아이디어-및-개선-제안]]
 
