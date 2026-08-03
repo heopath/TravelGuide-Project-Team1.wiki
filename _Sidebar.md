@@ -11,6 +11,7 @@
 - [[아이디어 및 개선 제안|아이디어-및-개선-제안]]
 
 ### 인프라
+- [[회원가입 개발·운영 연결|회원가입-개발-환경과-EC2-운영-배포]]
 
 - [[EC2·GitHub Actions 자동배포|AWS-EC2-GitHub-Actions-자동배포]]
 - [[PostgreSQL RDS·DBeaver 연결|PostgreSQL-RDS-DBeaver-SSH-터널-연결]]
