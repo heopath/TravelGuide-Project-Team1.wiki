@@ -4,6 +4,7 @@
 
 현재 개발·배포·DB·도메인 운영 현황은 아래 문서에서 확인합니다.
 
+- [[현재 작업 인계 및 재개 가이드|현재-작업-인계-및-재개-가이드]]
 - [[프로젝트 운영 및 진행 현황|프로젝트-운영-및-진행-현황]]
 - [[AWS EC2와 GitHub Actions 자동배포|AWS-EC2-GitHub-Actions-자동배포]]
 - [[PostgreSQL RDS와 DBeaver SSH 터널 연결|PostgreSQL-RDS-DBeaver-SSH-터널-연결]]
