@@ -7,6 +7,7 @@
 - [[현재 작업 인계 및 재개 가이드|현재-작업-인계-및-재개-가이드]]
 - [[프로젝트 운영 및 진행 현황|프로젝트-운영-및-진행-현황]]
 - [[AWS EC2와 GitHub Actions 자동배포|AWS-EC2-GitHub-Actions-자동배포]]
+- [[EC2 운영 환경변수 및 API 키 관리|EC2-운영-환경변수-및-API-키-관리]]
 - [[PostgreSQL RDS와 DBeaver SSH 터널 연결|PostgreSQL-RDS-DBeaver-SSH-터널-연결]]
 - [[도메인·Cloudflare·Nginx·HTTPS 설정|도메인-Cloudflare-Nginx-HTTPS]]
 - [[AWS EC2·RDS 비용 절감 Scheduler|AWS-EC2-RDS-비용-절감-Scheduler]]
