@@ -17,6 +17,7 @@
 - [[회원가입 개발·운영 연결|회원가입-개발-환경과-EC2-운영-배포]]
 
 - [[EC2 운영 환경변수·API 키 관리|EC2-운영-환경변수-및-API-키-관리]]
+- [[Flyway DB 마이그레이션 버전 관리|Flyway-DB-마이그레이션-버전-관리]]
 - [[EC2·GitHub Actions 자동배포|AWS-EC2-GitHub-Actions-자동배포]]
 - [[PostgreSQL RDS·DBeaver 연결|PostgreSQL-RDS-DBeaver-SSH-터널-연결]]
 - [[도메인·Cloudflare·HTTPS|도메인-Cloudflare-Nginx-HTTPS]]

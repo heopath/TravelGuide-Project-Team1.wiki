@@ -300,8 +300,8 @@ curl -fsS http://127.0.0.1:8080/actuator/health
 
 ## 11. 관련 문서
 
+- [[Flyway DB 마이그레이션 버전 관리|Flyway-DB-마이그레이션-버전-관리]]
 - [[외부 API 발급 및 관리 현황|All-My-Trips-외부-API-발급-및-관리-현황]]
 - [[항공 예약 외부 API — TAGO·Travelpayouts|항공-예약-외부-API-TAGO-Travelpayouts]]
 - [[EC2·GitHub Actions 자동배포|AWS-EC2-GitHub-Actions-자동배포]]
 - [[PostgreSQL RDS·DBeaver 연결|PostgreSQL-RDS-DBeaver-SSH-터널-연결]]
-
