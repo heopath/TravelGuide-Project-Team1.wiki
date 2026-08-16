@@ -38,7 +38,7 @@ EnvironmentFile=/opt/all-my-trips/shared/app.env
 
 ## 3. 현재 API 키 목록
 
-기준일: 2026-08-11
+기준일: 2026-08-16
 
 | 환경변수 | 용도 | 운영 상태 | 없을 때의 영향 | 비고 |
 |---|---|---:|---|---|
@@ -53,13 +53,35 @@ EnvironmentFile=/opt/all-my-trips/shared/app.env
 | `TRAVELPAYOUTS_MARKER` | Travelpayouts 계정·제휴 식별 | SET | 가격·딥링크 보강 제한 | Token과 한 쌍으로 확인 |
 | `FLIGHT_AFFILIATE_ID` | 항공 딥링크 제휴 식별자 | MISSING | 일반 딥링크 사용 | 선택 설정 |
 | `FLIGHT_AFFILIATE_PARAM` | 제휴 식별자 쿼리 이름 | MISSING | 기본값 `aid` 사용 | 선택 설정 |
-| `GEMINI_API_KEY` | 과거 Gemini 연동 | SET | 현재 Cohere 운영에는 영향 없음 | 현재 코드에서 미사용, 제거 후보 |
+| `GEMINI_API_KEY` | **AI 여행계획 생성**(`/api/v1/ai-trip-plans/generate`) | SET | **오류 없이 가짜 일정을 반환** — 아래 경고 참고 | 지우면 안 됩니다 |
+
+> **`GEMINI_API_KEY`를 제거하지 마세요.**
+>
+> 2026-08-16 이전까지 이 표에 "현재 코드에서 미사용, 제거 후보"로 적혀 있었으나 **사실이 아닙니다.**
+>
+> AI **대화**(가이드)와 AI **여행계획 생성**은 서로 다른 길로 갑니다.
+>
+> | 기능 | 사용하는 것 |
+> |---|---|
+> | AI 가이드 대화 | Spring AI `ChatModel` → `COHERE_API_KEY` |
+> | **AI 여행계획 생성** | `AiTripPlanService`가 `gemini.api-key`로 **Gemini REST 직접 호출** |
+>
+> 여행계획 생성 코드는 `@Value("${gemini.api-key:}")`로 값을 읽고, **비어 있으면 예외를 던지지 않고 서버가 만든 가짜 일정(mock)을 200으로 돌려줍니다.**
+>
+> 그래서 이 키를 지워도 화면은 정상으로 보입니다. 사용자는 진짜 AI 추천을 받은 줄 알고 가짜 일정을 받게 되고, 로그에도 아무것도 남지 않습니다. **조용히 틀리는 쪽이라 알아채기 어렵습니다.**
+>
+> 관련: [#234](https://github.com/heopath/TravelGuide-Project-Team1/issues/234)
 
 ### 운영 정리 후보
 
-- `GEMINI_API_KEY`: 현재 `develop`은 Cohere를 사용하므로 이전 버전 롤백 필요가 없는지 확인한 뒤 제거합니다.
 - `LITEAPI_SANDBOX_API_KEY`: 운영 코드가 호출을 차단합니다. 운영에서 실습 키를 보관할 이유가 없으면 제거할 수 있습니다.
 - 제거는 배포 검증과 롤백 가능 기간이 끝난 뒤 별도 작업으로 진행합니다.
+- **제거 후보로 올리기 전에 반드시 코드에서 직접 확인합니다.** properties 파일만 grep하면 `@Value("${...}")`로만 주입되는 값(`gemini.api-key`, `kakao.local.rest-api-key` 등)이 "쓰지 않는 것"으로 잘못 잡힙니다. `GEMINI_API_KEY`가 그렇게 제거 후보에 올랐습니다.
+
+  ```bash
+  # properties와 코드를 함께 본다
+  grep -rn "GEMINI_API_KEY\|gemini.api-key" src/
+  ```
 
 ## 4. 같은 파일에서 관리하는 인프라 설정
 
@@ -76,6 +98,32 @@ EnvironmentFile=/opt/all-my-trips/shared/app.env
 | `SPRING_DATA_REDIS_PORT` | Redis 포트 | 기본값 `6379` |
 | `SPRING_DATA_REDIS_PASSWORD` | Redis 비밀번호 | 비밀값으로 취급 |
 | `SPRING_DATA_REDIS_DATABASE` | Redis DB 번호 | 기본값 `0` |
+
+### 티켓 예약 대기열 (v0.6.0~)
+
+**전부 기본값이 있어 `app.env`에 넣지 않아도 기동합니다.** 아래 값은 바꾸고 싶을 때만 넣습니다. 기본값은 `application.properties`에 있습니다.
+
+| 환경변수 | 기본값 | 뜻 |
+|---|---|---|
+| `BOOKING_QUEUE_CAPACITY_PER_SECOND` | `5` | 초당 입장시키는 인원 |
+| `BOOKING_QUEUE_ENTRY_TTL` | `10m` | 대기표 유효 시간 |
+| `BOOKING_QUEUE_ADMISSION_TTL` | `2m` | 입장 후 예약을 시작해야 하는 시간 |
+| `BOOKING_QUEUE_PROCESSING_TTL` | `30s` | 예약 처리 중으로 잡아두는 시간 |
+| `BOOKING_QUEUE_COMPLETED_TTL` | `2m` | 완료 표시를 남겨두는 시간 |
+
+**기본값 `5`를 그대로 두기를 권합니다.** 부하 테스트 2회차에서 나온 결론입니다(VU 30·재고 10 조건).
+
+| capacity | 대기 p95 | 응답 시간 p95 |
+| ---: | ---: | ---: |
+| 2 | 40.8초 | — |
+| **5 (기본)** | **15.0초** | **255ms** |
+| 10 | 6.0초 | 895ms |
+
+**줄을 짧게 만들면 창구가 느려집니다.** capacity를 두 배로 올리면 대기는 60% 줄지만 응답은 3.5배 느려집니다. 같은 재고를 두고 DB에서 동시에 다투기 때문입니다. 어느 값에서도 재고를 넘겨 팔지는 않았습니다.
+
+숫자를 읽을 때 주의할 점이 있습니다. 대기 시간은 서버 지연이 아니라 **사용자 체감**이고, 화면이 3초 주기로 순번을 확인하므로 그 주기만큼 올림됩니다. capacity와 폴링 주기는 함께 봐야 합니다.
+
+측정 상세는 `docs/qa/booking-queue-load-test-results.md`에 있습니다.
 
 ## 5. EC2에 새 키 추가하는 표준 절차
 
