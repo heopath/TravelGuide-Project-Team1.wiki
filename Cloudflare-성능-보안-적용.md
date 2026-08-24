@@ -156,7 +156,7 @@ Turnstile 토큰은 **5분 동안 유효하고 한 번만 사용할 수 있습�
 | 애플리케이션 | `All My Trips 관리자 보호` |
 | 보호 대상 | `www.allmytrip.click/admin*` |
 | 보호 API | `www.allmytrip.click/api/v1/admin/*` |
-| 허용 사용자 | `heocoding@gmail.com` |
+| 허용 사용자 | 운영 관리자 이메일 1개(공개 문서에서는 비공개) |
 | 인증 방식 | 이메일 One-time PIN(일회용 로그인 코드) |
 | Access 세션 | 6시간 |
 | 정책 | `관리자 이메일 허용` / Allow |
