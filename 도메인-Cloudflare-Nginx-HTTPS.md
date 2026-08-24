@@ -1,5 +1,9 @@
 # 도메인·Cloudflare·Nginx·HTTPS 설정
 
+> 이 문서는 DNS·인증서·Nginx 연결을 다룹니다. Edge Cache, Rate Limiting, Turnstile의
+> 적용 이유와 운영 방법은 [[Cloudflare 성능·보안 적용|Cloudflare-성능-보안-적용]]에서
+> 확인합니다.
+
 ## 1. 적용 구조
 
 도메인은 Spaceship에서 구매하고 DNS와 HTTPS 프록시는 Cloudflare를 사용합니다.
