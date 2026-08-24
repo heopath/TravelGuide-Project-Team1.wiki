@@ -16,6 +16,7 @@
   → Cloudflare
       ├─ 정적 파일: Edge Cache에서 응답
       ├─ 과도한 API 요청: Rate Limiting에서 차단
+      ├─ 관리자 경로: Access 이메일 OTP로 신원 확인
       └─ 정상 요청: EC2 Nginx → Spring Boot
                               └─ 로그인·회원가입: Turnstile Siteverify 재검증
 ```
@@ -32,7 +33,7 @@ Cloudflare 한 곳에 보안을 전부 맡기는 구조는 아닙니다. Cloudfl
 | API Rate Limiting | 적용 완료·활성 | 대상 API에 즉시 적용 중 |
 | Turnstile 위젯 | `All My Trips 인증` 관리형 위젯 생성 완료 | PR #404 배포와 운영 키 설정 후 활성화 |
 | Cloudflare Tunnel | 미적용 | EC2 설치·DNS 전환·롤백 확인 후 별도 진행 |
-| Cloudflare Access | 미적용 | 관리자 허용 이메일과 인증 방식 결정 후 별도 진행 |
+| Cloudflare Access | 적용 완료·활성 | 관리자 화면·API에 이메일 OTP와 허용 이메일 정책 적용 |
 
 관련 코드: [PR #404](https://github.com/heopath/TravelGuide-Project-Team1/pull/404)
 
@@ -146,7 +147,57 @@ Turnstile 토큰은 **5분 동안 유효하고 한 번만 사용할 수 있습�
 인증 요청만 `503`으로 거절하는 fail-closed 방식이며, 여행 조회 같은 다른 기능은 영향을
 받지 않습니다.
 
-## 6. 운영 활성화와 롤백
+## 6. Cloudflare Access 관리자 보호
+
+### 적용 구성
+
+| 항목 | 설정 |
+|---|---|
+| 애플리케이션 | `All My Trips 관리자 보호` |
+| 보호 대상 | `www.allmytrip.click/admin*` |
+| 보호 API | `www.allmytrip.click/api/v1/admin/*` |
+| 허용 사용자 | `heocoding@gmail.com` |
+| 인증 방식 | 이메일 One-time PIN(일회용 로그인 코드) |
+| Access 세션 | 6시간 |
+| 정책 | `관리자 이메일 허용` / Allow |
+
+일반 사용자가 관리자 URL을 열면 요청이 EC2에 도달하기 전에 Cloudflare Access 로그인 화면으로
+이동합니다. 허용 이메일을 입력하고 메일로 받은 일회용 코드를 통과해야 원래 관리자 URL로
+돌아갈 수 있습니다. 다른 이메일은 코드를 받더라도 Allow 정책과 일치하지 않아 접근할 수
+없습니다.
+
+Access 통과가 애플리케이션 관리자 로그인을 대신하지는 않습니다. 이후에도 Spring Security의
+ADMIN 계정 인증과 권한 검사가 그대로 수행되므로 다음과 같은 2단계 구조입니다.
+
+```text
+관리자 URL 요청
+  → Cloudflare Access: 허용 이메일 + One-time PIN
+  → Spring Security: 관리자 계정 로그인 + ADMIN 권한 확인
+  → 관리자 화면/API
+```
+
+### 왜 Turnstile 대신 Access를 사용했나
+
+Turnstile은 요청이 사람의 정상적인 브라우저 흐름인지 판단하는 기능입니다. 반면 관리자
+화면은 사람인지 여부보다 **허용된 관리자 본인인지**를 확인해야 합니다. 따라서 로그인·회원가입은
+Turnstile, 관리자 경로는 Access로 역할을 분리했습니다.
+
+### 운영 확인과 주의사항
+
+적용 직후 다음 항목을 확인했습니다.
+
+1. `/admin` 요청이 Cloudflare Access 로그인 화면으로 이동
+2. `/api/v1/admin/` 요청도 같은 로그인 화면으로 이동
+3. 로그인 방법이 Cloudflare 계정 로그인이 아닌 이메일 One-time PIN으로 표시
+4. 보호 대상 이외의 일반 사용자 페이지는 기존처럼 접근 가능
+
+허용 이메일을 잃어버리거나 메일 수신에 장애가 생기면 관리자 화면에 접근할 수 없습니다.
+복구할 때는 Cloudflare Zero Trust의 `Access controls > Applications`에서 해당 애플리케이션의
+정책 이메일을 변경하거나 애플리케이션을 일시 비활성화합니다. Access는 공개 경로의 앞단을
+보호하지만 원본 IP 직접 접근까지 자동으로 막지는 않으므로, 향후 Tunnel 적용 또는 원본의
+Access 토큰 검증을 추가하면 우회 접근 방어를 강화할 수 있습니다.
+
+## 7. 운영 활성화와 롤백
 
 비밀 키는 Wiki·Git·이슈·PR·로그에 기록하지 않습니다. EC2의 다음 파일에만 넣습니다.
 
@@ -177,22 +228,26 @@ CLOUDFLARE_TURNSTILE_EXPECTED_HOSTNAME=www.allmytrip.click
 CLOUDFLARE_TURNSTILE_ENABLED=false
 ```
 
-## 7. 포트폴리오·발표에서 설명할 문장
+## 8. 포트폴리오·발표에서 설명할 문장
 
 > Cloudflare를 HTTPS 프록시로만 사용하지 않고, 정적 파일은 Edge Cache로 원본 부하를
 > 줄였습니다. 로그인·AI API는 Rate Limiting으로 반복 호출을 막고, 회원가입과 로그인은
 > Turnstile 토큰을 서버에서 다시 검증해 자동화 요청을 차단했습니다. HTML과 사용자별 API는
-> 캐시하지 않아 성능과 데이터 안전 범위를 분리했습니다.
+> 캐시하지 않아 성능과 데이터 안전 범위를 분리했습니다. 관리자 화면과 API에는 Cloudflare
+> Access 이메일 OTP를 추가해 허용된 관리자만 원본 서버에 도달하도록 구성했습니다.
 
 대시보드를 촬영할 때는 계정 ID·원본 IP·사이트 키·비밀 키를 가립니다. Tunnel과 Access는
-실제 운영 전환이 끝나기 전에는 적용 완료라고 설명하지 않습니다.
+실제 운영 전환이 끝난 기능만 적용 완료라고 설명합니다. 현재 Access는 운영 적용과 경로
+검증까지 완료했고, Tunnel은 아직 적용하지 않았습니다.
 
-## 8. 공식 참고 자료
+## 9. 공식 참고 자료
 
 - [Cloudflare Cache Rules](https://developers.cloudflare.com/cache/how-to/cache-rules/)
 - [Cloudflare Rate Limiting Rules](https://developers.cloudflare.com/waf/rate-limiting-rules/)
 - [Cloudflare Turnstile 서버 측 검증](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/)
 - [Cloudflare Turnstile 위젯 모드](https://developers.cloudflare.com/turnstile/concepts/widget/)
+- [Cloudflare Access 자체 호스팅 애플리케이션](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/)
+- [Cloudflare Access 애플리케이션 경로](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/app-paths/)
 
 ## 관련 문서
 
